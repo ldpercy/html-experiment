@@ -73,7 +73,7 @@ th {
 main > section {
 	--colour: seagreen;
 	border: 2px solid var(--colour);
-	background-color: hwb(from var(--colour) h w b / 0.3);
+	background-color: hwb(from var(--colour) h w b / 0.1);
 }
 
 
