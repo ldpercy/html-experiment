@@ -9,11 +9,12 @@
 	@import "../[html-common]/style/element/style-visible.css"; */
 
 
+@import "./style/html.css";
 @import "./style/main-grid.css";
 @import "./style/elements.css";
 @import "./style/color-scheme.css";
 @import "./style/form.css";
-@import "./style/header.css";
+/* @import "./style/header.css"; */
 @import "./style/text.css";
 @import "./style/font-family.css";
 @import "./style/background.css";

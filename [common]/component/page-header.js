@@ -26,20 +26,8 @@ export class PageHeader extends HTMLElement {
 		this.attachShadow({ mode: "open" });
 		this.shadowRoot.innerHTML = `
 			<style>
-				@import "/html-experiment/[common]/style.css";				/* this works */
-
-				a { color: color-mix(in srgb, var(--project-colour) 75%, var(--text-colour)); }
-				.project-icon {
-					display: inline-block;
-					height:1em;
-					width:1em;
-					img:hover {
-						filter: drop-shadow(0px 0px 5px var(--accent-colour));
-					}
-				}
-				header h1::before {
-					content: none;
-				}
+				/*  @import "/html-experiment/[common]/style.css";				this works */
+				@import "/html-experiment/[common]/component/page-header.css";
 			</style>
 			<header>
 				<h1>

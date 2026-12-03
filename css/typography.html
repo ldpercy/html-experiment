@@ -4,18 +4,13 @@
 	<title>typography</title>
 	<meta charset="utf-8">
 	<link rel="icon" href="../favicon.svg">
-	<script type="module" src="../[html-common]/script/colourScheme-selector.js"></script>
+	<link rel="stylesheet" href="../[common]/style.css">
+	<script type="module" src="../[common]/module.js"></script>
 </head>
 <body>
-	<header>
-		<h1><a href="">typography</a></h1>
-		<nav>
-			<a class="colourScheme-selector" href="?colourScheme=light" title="Light colour scheme" data-colourScheme="light">🟓</a>
-			<a class="colourScheme-selector" href="?colourScheme=dark" title="Dark colour scheme" data-colourScheme="dark">🟒</a>
-			<a title="To folder" href="./">🖿</a>
-			<a title="Parent folder" href="../">🡅</a>
-		</nav>
-	</header>
+	<page-header>
+		<span slot="page-title">typography</span>
+	</page-header>
 
 	<link rel="stylesheet" href="../[common]/style-minus-typography.css">
 

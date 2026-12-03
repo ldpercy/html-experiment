@@ -1,0 +1,13 @@
+/*
+**	html.css
+*/
+
+
+body[onload]::before {
+	position:absolute;
+	font-family: monospace;
+	top:0ex;
+	color: dimgrey;
+	content: 'onload=' attr(onload) ;
+}
+

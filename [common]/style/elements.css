@@ -70,18 +70,11 @@ th {
 }
 
 
-
-
-
-body[onload]::before {
-	position:absolute;
-	font-family: monospace;
-	top:0ex;
-	color: dimgrey;
-	content: 'onload=' attr(onload) ;
+main > section {
+	--colour: seagreen;
+	border: 2px solid var(--colour);
+	background-color: hwb(from var(--colour) h w b / 0.3);
 }
-
-
 
 
 
