@@ -3,7 +3,7 @@ export default {
 	"name"			: "html-experiment",
 	"description"	: "Laboratory for HTML, CSS, SVG, JS etc",
 	"repository"	: "https://github.com/ldpercy/html-experiment/",
-	"version"		: "",
+	"version"		: "🥼🧪⚗️🧫🔬🤯💥",
 	"status"		: "Rolling development; often half-broken",
 	"date"			: "2026-10-13",
 	"tag"			: ["html","css","svg","js", "🍦js", "jsdoc"],

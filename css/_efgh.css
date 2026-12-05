@@ -1,0 +1,17 @@
+/*
+**	_efgh.css
+*/
+
+@import './-ijkl.css';
+
+
+:root {
+	--org-colour: limegreen;
+	--myVar : maroon;
+}
+
+meta {
+
+	color: palegoldenrod;
+
+}

@@ -1,5 +1,6 @@
-
-@import './colour.css';
+/*
+**	_abcd.css
+*/
 
 
 :root {
@@ -8,7 +9,5 @@
 }
 
 meta {
-
 	color: palegoldenrod;
-
 }

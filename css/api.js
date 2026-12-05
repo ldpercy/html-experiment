@@ -1,11 +1,18 @@
-
-//import stylesheet from "./js-import.css" with { type: 'css' };
-import stylesheet from "./api.css" with { type: 'css' };
-
 /*
-This is throwing up typecheck errors at the moment, but it *does* work
+**	api.js
+*/
+
+
+import stylesheet from "./_abcd.css" with { type: 'css' };
+/*
+This *does* work, but is throwing up typecheck/syntax errors at the moment:
+
+>	Cannot find module './api.css'. Did you mean to set the 'moduleResolution' option to 'nodenext', or to add aliases to the 'paths' option?ts(2792)
+>	with statement needs parentheses around expressionquick-lint-jsE0089
+
 
 I don't think this is my code - might be a problem with quick-lint or vscode's ts typchecking?
+
 
 Chrome is giving a different error:
 
@@ -40,7 +47,7 @@ Can't get the value out?
 
 */
 
-const asdf = await import("./api.css", { with: { type: "css" }});
+const asdf = await import("./_abcd.css", { with: { type: "css" }});
 
 //const asdf = await import("", { with: { type: "css" }});
 
