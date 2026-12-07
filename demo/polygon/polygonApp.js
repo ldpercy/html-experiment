@@ -3,7 +3,7 @@
 //
 
 import { HTMLApp } from "../../[html-common]/module/HTMLApp.js";
-import { Maths } from "../../[common]/module/maths.js";
+import * as maths from "../../[common]/module/maths.js";
 import * as geometry from "../../[common]/module/geometry.js";
 import { ui } from "./user-interface.js";
 
@@ -60,7 +60,7 @@ class PolygonApp extends HTMLApp {
 		let path = '';
 		let x = 0, y = 0;
 
-		const mainAngle = Maths.TAU / sides;
+		const mainAngle = maths.TAU / sides;
 
 		const startAngle = mainAngle/startDivision;
 
