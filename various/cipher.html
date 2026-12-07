@@ -16,32 +16,73 @@
 
 	<form id="output">
 
-			<label>Alphabet:</label>
-			<input type="text" id="input-alphabet" value="abcdefghijklmnopqrstuvwxyz">
+		<label>Alphabet:</label>
+		<input type="text" id="input-alphabet" value="abcdefghijklmnopqrstuvwxyz" list="datalist-alphabet">
 
-			<label>Rotate:</label>
-			<input type="number" id="input-rotate" value="1" required>
+		<datalist id="datalist-alphabet">
+			<option>abcdefghijklmnopqrstuvwxyz</option>
+			<option>abcdefghijklmnopqrstuvwxyz0123456789</option>
+			<option>abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ</option>
+		</datalist>
 
+
+
+		<label>Rotate:</label>
+		<input type="number" id="input-rotate" value="1" required>
 
 	</form>
+
 	<output>
 		<h2>Result:</h2>
 
-		<textarea id="input-plainText" spellcheck="false">
-			plainText
-		</textarea>
-		<textarea id="input-cipherText" spellcheck="false">
-			cipherText
-		</textarea>
+		<textarea id="input-plainText" spellcheck="false">plainText	</textarea>
 
 		<button type="button" id="button-cipherText">generate cipherText</button>
+
+		<textarea id="input-cipherText" spellcheck="false">cipherText</textarea>
+
 		<button type="button" id="button-plainText">generate plainText</button>
 
+		<div id="output-all"></div>
+		<button type="button" id="button-generateAll">generate all rotations</button>
+
+
 	</output>
+
+
+	<style contenteditable="plaintext-only">
+		main output {
+			display:grid;
+			grid-template-columns: 3fr 1fr ;
+			gap: 1ex;
+				h1, h2, h3, h4, h5, h6 {
+				grid-column-start: span 2;
+			}
+		}
+		label {display:block;}
+
+		table span { font-family: monospace; }
+
+	</style>
+
+
+
 
 	<script type="module">
 
 		import { Rot } from '../[common]/module/cipher-rot.js';
+		import { ObjectRenderer } from '../[common]/module/object-render.js';
+
+
+		const renderer = new ObjectRenderer();
+
+		document.addEventListener('DOMContentLoaded',
+			() => {
+				document.getElementById('button-cipherText').addEventListener('click', generateCiphertext);
+				document.getElementById('button-plainText').addEventListener('click', generatePlaintext);
+				document.getElementById('button-generateAll').addEventListener('click', generateAllRotations);
+			}
+		);
 
 
 		function generateCiphertext() {
@@ -81,19 +122,33 @@
 
 
 
-		//document.addEventListener('DOMContentLoaded', updateOutput);
-		document.getElementById('button-cipherText').addEventListener('click', generateCiphertext);
-		document.getElementById('button-plainText').addEventListener('click', generatePlaintext);
+
+
+		function generateAllRotations() {
+
+			const alphabet = document.getElementById('input-alphabet').value.split('');
+			const plainText = document.getElementById('input-plainText').value;
+
+
+
+			const cipherSetting = {
+				rotate		: 0,
+				alphabet	: alphabet,
+			};
+
+			let cipher = new Rot(cipherSetting);
+
+			let result = [];
+
+			for (let i = 0; i < alphabet.length; i++) {
+				cipher.rotate = i;
+				result.push(cipher.cipherText(plainText))
+			}
+
+			document.getElementById('output-all').innerHTML = renderer.render(result);
+		}/* generateCiphertext */
 
 	</script>
-	<style contenteditable="plaintext-only">
-		main output {
-			display:grid;
-
-		}
-		label {display:block;}
-	</style>
-
 
 
 

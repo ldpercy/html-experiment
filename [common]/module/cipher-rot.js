@@ -19,6 +19,12 @@ export class Rot extends cipher.Cipher {
 	// }
 
 
+	/** @param {number} number */
+	set rotate(number) {
+		this.setting.rotate = number;
+	}
+
+
 	/** @param {string} plainText */
 	cipherText(plainText) {
 
