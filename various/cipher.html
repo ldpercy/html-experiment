@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<title>cipher</title>
+	<meta charset="utf-8">
+	<link rel="icon" href="../favicon.svg">
+	<link rel="stylesheet" href="../[common]/style.css">
+	<script type="module" src="../[common]/module.js"></script>
+</head>
+<body>
+	<page-header>
+		<span slot="page-title">cipher</span>
+	</page-header>
+
+	<main>
+
+	<form id="output">
+
+			<label>Alphabet:</label>
+			<input type="text" id="input-alphabet" value="abcdefghijklmnopqrstuvwxyz">
+
+			<label>Rotate:</label>
+			<input type="number" id="input-rotate" value="1" required>
+
+
+	</form>
+	<output>
+		<h2>Result:</h2>
+
+		<textarea id="input-plainText" spellcheck="false">
+			plainText
+		</textarea>
+		<textarea id="input-cipherText" spellcheck="false">
+			cipherText
+		</textarea>
+
+		<button type="button" id="button-cipherText">generate cipherText</button>
+		<button type="button" id="button-plainText">generate plainText</button>
+
+	</output>
+
+	<script type="module">
+
+		import { Rot } from '../[common]/module/cipher-rot.js';
+
+
+		function generateCiphertext() {
+
+			const cipherSetting = {
+				rotate		: parseInt(document.getElementById('input-rotate').value),
+				alphabet	: document.getElementById('input-alphabet').value.split(''),
+			};
+
+			let cipher = new Rot(cipherSetting);
+
+			let plainText = document.getElementById('input-plainText').value;
+
+			let cipherText = cipher.cipherText(plainText);
+
+			document.getElementById('input-cipherText').value = cipherText;
+			document.getElementById('input-cipherText').focus();
+		}/* generateCiphertext */
+
+
+		function generatePlaintext() {
+
+			const cipherSetting = {
+				rotate		: parseInt(document.getElementById('input-rotate').value),
+				alphabet	: document.getElementById('input-alphabet').value.split(''),
+			};
+
+			let cipher = new Rot(cipherSetting);
+
+			let cipherText = document.getElementById('input-cipherText').value;
+
+			let plainText = cipher.plainText(cipherText);
+
+			document.getElementById('input-plainText').value = plainText;
+			document.getElementById('input-plainText').focus();
+		}/* generatePlaintext */
+
+
+
+		//document.addEventListener('DOMContentLoaded', updateOutput);
+		document.getElementById('button-cipherText').addEventListener('click', generateCiphertext);
+		document.getElementById('button-plainText').addEventListener('click', generatePlaintext);
+
+	</script>
+	<style contenteditable="plaintext-only">
+		main output {
+			display:grid;
+
+		}
+		label {display:block;}
+	</style>
+
+
+
+
+	</main>
+
+</body>
+</html>
