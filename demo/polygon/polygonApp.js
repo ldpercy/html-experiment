@@ -3,7 +3,7 @@
 //
 
 import { HTMLApp } from "../../[html-common]/module/HTMLApp.js";
-import * as maths from "../../[common]/module/maths.js";
+import * as maths from "../../[html-common]/module/Maths.js";
 import * as geometry from "../../[common]/module/geometry.js";
 import { ui } from "./user-interface.js";
 

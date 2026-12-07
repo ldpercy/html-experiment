@@ -2,6 +2,7 @@
 //	Maths
 //
 //	Here for a couple of legacy uses, prefer the one in html-common where possible
+//	Actually nothing using this right now afaict, could be used for testing things before moving to html-common I guess
 //
 
 
@@ -117,6 +118,9 @@ export function getRandomIntInclusive(min, max) {
 	const maxFloored = Math.floor(max);
 	return Math.floor(Math.random() * (maxFloored - minCeiled + 1) + minCeiled); // The maximum is inclusive and the minimum is inclusive
 }
+
+
+
 
 
 
