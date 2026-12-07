@@ -1,6 +1,12 @@
 //
-// Maths
+//	Maths
 //
+//	This is pretty old, use the module or the one in html-common where possible
+//	This is mainly here for a few old SVGs where imports don't work in chrome yet
+//
+
+
+
 class Maths{
 
  	static TAU = 2 * Math.PI;

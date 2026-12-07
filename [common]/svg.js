@@ -1,6 +1,9 @@
 //
 // SVG
 //
+//	This is pretty old (& has bugs), look to refactor-out when convenient
+//	Only here for a couple of old SVGs
+//
 
 class Element {
 	constructor(id='', classString='') {

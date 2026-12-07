@@ -1,9 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1200 -1200 2400 2400" preserveAspectRatio="xMidYMid meet" onload="load()">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1200 -1200 2400 2400" preserveAspectRatio="xMidYMid meet">
 
-	<script href="../[library]/maths.js"/>
-	<script href="../[library]/geometry.js"/>
+	<script href="../../[common]/maths.js"></script>
+	<script href="../../[common]/geometry.js"></script>
 	<script>
 		<![CDATA[
+
+		//import { Maths } from '../../[common]/module/maths.js'		// Works in FF, but not in chrome
 
 
 		function load() {
@@ -20,7 +22,7 @@
 			const sides = 12;
 			const divisions = 3;
 
-			const mainAngle = Math.TAU / sides;
+			const mainAngle = Maths.TAU / sides;
 
 			let angle = mainAngle/2;
 
@@ -32,7 +34,7 @@
 
 			for (let i=0; i < sides; i++)
 			{
-				angle += 5*mainAngle; <!--  i* -->
+				angle += 5*mainAngle;
 
 				const p = new PolarPoint(angle, length).toPoint();
 
@@ -45,6 +47,9 @@
 
 			return `${path} Z`;
 		}
+
+		document.addEventListener('DOMContentLoaded', load);
+
 		// ]]>
 	</script>
 	<!--  -->

@@ -1,5 +1,8 @@
 //
-// geometry
+//	geometry
+//
+//	This is pretty old, use the module or html-common where possible
+//	Mainly here for a few old SVGs where imports don't work in chrome yet
 //
 
 
