@@ -1,6 +1,10 @@
 //
-// Maths
+//	Maths
 //
+//	Here for a couple of legacy uses, prefer the one in html-common where possible
+//
+
+
 export class Maths{
 
  	static TAU = 2 * Math.PI;

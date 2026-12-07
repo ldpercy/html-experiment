@@ -1,7 +1,8 @@
 //
-// geometry
+//	geometry
 //
-
+//	Here for a couple of legacy uses, prefer Maths or PlanarSpace in html-common where possible
+//
 
 
 /* Point
