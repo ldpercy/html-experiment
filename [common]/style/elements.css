@@ -73,8 +73,16 @@ th {
 main > section {
 	--colour: seagreen;
 	border: 2px solid var(--colour);
-	background-color: hwb(from var(--colour) h w b / 0.1);
+	background-color: hsl(from var(--colour) h s l / 0.1);
 }
+
+
+main > output {
+	--colour: oldlace;
+	border: 1px solid hsl(from var(--colour) h s 50 / 0.2);;
+	background-color: hsl(from var(--colour) h s l / 0.1);
+}
+
 
 
 

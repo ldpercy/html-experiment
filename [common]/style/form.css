@@ -11,6 +11,9 @@ form {
 
 	gap: 1ex;
 	border-radius: 1ex;
+	corner-shape: bevel;
+	border: 1px solid #8888;
+
 	padding:1ex;
 	margin: 1ex;
 
@@ -87,3 +90,12 @@ form {
 }/* form */
 
 
+
+
+form, [data-colourscheme=light] form {
+	box-shadow: 0px 1pt 3pt #8888;
+}
+
+[data-colourscheme=dark] form {
+	box-shadow: 0px 0pt 3pt var(--accent-colour);
+}

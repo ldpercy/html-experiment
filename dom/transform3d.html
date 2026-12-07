@@ -3,26 +3,17 @@
 <head>
 	<title>Transform 3D</title>
 	<meta charset="utf-8">
+
 	<link rel="icon" href="../favicon.svg">
 	<link rel="stylesheet" href="../[common]/style.css">
-	<link rel="stylesheet" href="../[html-common]/style/fullpage/ui-panel.css">
-	<script type="module" src="../[html-common]/script/colourScheme-selector.js"></script>
+	<script type="module" src="../[common]/module.js"></script>
 </head>
-<body onload="formOnchange()">
-	<header>
-		<h1><a href="">Transform 3D</a></h1>
-		<nav>
-			<a class="colourScheme-selector" href="?colourScheme=light" title="Light colour scheme" data-colourscheme="light">🟓</a>
-			<a class="colourScheme-selector" href="?colourScheme=dark" title="Dark colour scheme" data-colourscheme="dark">🟒</a>
-			<a title="To folder" href="./">🖿</a>
-			<a title="Parent folder" href="../">🡅</a>
-		</nav>
-	</header>
-	<link rel="stylesheet" href="../[html-common]/style/svg/grid.css"/>
-
+<body>
+	<page-header>
+		<span slot="page-title">Transform 3D</span>
+	</page-header>
 
 	<main>
-
 		<style contenteditable="plaintext-only" spellcheck="false" class="limit-height">
 			.transform-element { transition: all ease-in 0.5s; }
 			svg {
@@ -111,9 +102,20 @@
 
 			<h2>mutators</h2>
 
-			<label><input name="rotateX" type="number" value="0" step="15"> rotateX </label>
-			<label><input name="rotateY" type="number" value="0" step="15"> rotateY </label>
-			<label><input name="rotateZ" type="number" value="0" step="15"> rotateZ </label>
+			<label>
+				rotateX
+			</label>
+			<input name="rotateX" type="number" value="0" step="15">
+
+			<label>
+				rotateY
+			</label>
+			<input name="rotateY" type="number" value="0" step="15">
+
+			<label>
+				rotateZ
+			</label>
+			<input name="rotateZ" type="number" value="0" step="15">
 
 			<label>
 				<input type="checkbox" name="invert"> invert
@@ -173,6 +175,8 @@
 				return result;
 			}
 
+
+			formOnchange();
 		</script>
 
 
