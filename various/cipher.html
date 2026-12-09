@@ -14,13 +14,13 @@
 
 	<main>
 
-	<form id="output">
+	<form name="main">
+		<h2>cipher settings</h2>
+		<label>PlainText alphabet</label>
+		<input type="text" id="input-plainTextAlphabet" value="abcdefghijklmnopqrstuvwxyz" list="datalist-alphabet">
 
-		<label>Plaintext alphabet</label>
-		<input type="text" id="input-alphabet" value="abcdefghijklmnopqrstuvwxyz" list="datalist-alphabet">
-
-		<label>Ciphertext alphabet</label>
-		<input type="text" id="input-alphabet" value="abcdefghijklmnopqrstuvwxyz" list="datalist-alphabet">
+		<label>CipherText alphabet</label>
+		<input type="text" id="input-cipherTextAlphabet" value="abcdefghijklmnopqrstuvwxyz" list="datalist-alphabet">
 
 
 		<datalist id="datalist-alphabet">
@@ -31,15 +31,15 @@
 
 
 
-		<label>Rotate</label>
-		<input type="number" id="input-rotate" value="1" required>
+		<label>Rotation</label>
+		<input type="number" id="input-rotation" value="1" required>
 
 	</form>
 
 	<output>
 		<h2>Result:</h2>
 
-		<textarea id="input-plainText" spellcheck="false">plainText	</textarea>
+		<textarea id="input-plainText" spellcheck="false">plainText</textarea>
 
 		<button type="button" id="button-cipherText">generate cipherText</button>
 
@@ -74,7 +74,7 @@
 
 	<script type="module">
 
-		import { Rot } from '../[common]/module/cipher-rot.js';
+		import { Cipher } from '../[common]/module/cipher/rotation.js';
 		import { ObjectRenderer } from '../[common]/module/object-render.js';
 
 
@@ -89,14 +89,19 @@
 		);
 
 
+		function cipherSettings() {
+			const result = {
+				rotation			: parseInt(document.getElementById('input-rotation').value),
+				plainTextAlphabet 	: document.getElementById('input-plainTextAlphabet').value.split(''),
+				cipherTextAlphabet 	: document.getElementById('input-cipherTextAlphabet').value.split(''),
+			};
+			return result;
+		}/* cipherSettings */
+
+
 		function generateCiphertext() {
 
-			const cipherSetting = {
-				rotate		: parseInt(document.getElementById('input-rotate').value),
-				alphabet	: document.getElementById('input-alphabet').value.split(''),
-			};
-
-			let cipher = new Rot(cipherSetting);
+			let cipher = new Cipher(cipherSettings());
 
 			let plainText = document.getElementById('input-plainText').value;
 
@@ -109,12 +114,7 @@
 
 		function generatePlaintext() {
 
-			const cipherSetting = {
-				rotate		: parseInt(document.getElementById('input-rotate').value),
-				alphabet	: document.getElementById('input-alphabet').value.split(''),
-			};
-
-			let cipher = new Rot(cipherSetting);
+			let cipher = new Cipher(cipherSettings());
 
 			let cipherText = document.getElementById('input-cipherText').value;
 
@@ -130,22 +130,15 @@
 
 		function generateAllRotations() {
 
-			const alphabet = document.getElementById('input-alphabet').value.split('');
-			const plainText = document.getElementById('input-plainText').value;
+			const settings = cipherSettings();
 
-
-
-			const cipherSetting = {
-				rotate		: 0,
-				alphabet	: alphabet,
-			};
-
-			let cipher = new Rot(cipherSetting);
+			let cipher = new Cipher(settings);
+			let plainText = document.getElementById('input-plainText').value;
 
 			let result = [];
 
-			for (let i = 0; i < alphabet.length; i++) {
-				cipher.rotate = i;
+			for (let i = 0; i < settings.plainTextAlphabet.length; i++) {
+				cipher.rotation = i;
 				result.push(cipher.cipherText(plainText))
 			}
 

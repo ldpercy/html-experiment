@@ -1,5 +1,5 @@
 /*
-**	cipher.js
+**	abstract.js
 
 NOTE:
 This is strictly for fun & experimentation
@@ -17,12 +17,10 @@ The strings should perhaps be changed to byte arrays?
 
 
 
-
-
 export class Cipher {
 
 	/** @type {Setting} */
-	setting = {};
+	setting;
 
 	/** @param {Setting} setting */
 	constructor(setting) {
@@ -44,7 +42,12 @@ export class Cipher {
 
 
 
+
 }/* Cipher */
+
+
+
+
 
 
 
