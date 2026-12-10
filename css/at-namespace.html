@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<title>at-namespace</title>
+	<meta charset="utf-8">
+	<link rel="icon" href="../favicon.svg">
+	<link rel="stylesheet" href="../[common]/style.css">
+	<script type="module" src="../[common]/module.js"></script>
+</head>
+<body>
+	<page-header>
+		<span slot="page-title">at-namespace</span>
+	</page-header>
+
+	<main>
+
+	<style>
+		@namespace html "http://www.w3.org/1999/xhtml";
+
+		@namespace svg url(http://www.w3.org/2000/svg);
+
+		@namespace svgfoo "http://www.w3.org/2000/svg#foo";
+		/* @namespace svgfoo url(http://www.w3.org/2000/svg#foo); */
+
+		*|a  {
+			color:orange;
+			fill:orange;
+		}
+
+		html|a { color:teal; }
+
+		svg|a { fill:red; }
+		/*
+		svgfoo|a { fill:green; }
+		*/
+
+	</style>
+
+	<p>
+		<a href="http://htmlatag">This is an HTML <em>a</em> tag</a>
+	</p>
+
+
+	<!--  -->
+
+	<!-- some regular SVG with its normal namespace:
+	-->
+	<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+		<rect x="0" y="0" width="64" height="64" fill="black"/>
+		<a href="http://normal">
+			<text x="32" y="32" style="dominant-baseline:central;text-anchor:middle;font-family:monospace;font-weight:bold;" font-size="29">html</text>
+			<!-- fill:white; -->
+		</a>
+	</svg>
+
+
+	<!-- similar SVG with a customised namespace:
+	-->
+	<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg#foo" viewBox="0 0 64 64">
+		<rect x="0" y="0" width="64" height="64" fill="black"/>
+
+		<a href="http://foo">
+			<text x="32" y="32" style="dominant-baseline:central;text-anchor:middle;font-family:monospace;font-weight:bold;" font-size="29">foo</text>
+		</a>
+		<!-- fill:white; -->
+	</svg>
+
+	</main>
+</body>
+</html>

@@ -9,7 +9,7 @@
 	<link rel="stylesheet" href="../[common]/style/background.css">
 	<script type="module" src="../[common]/module.js"></script>
 </head>
-<body onload="generateSwatches();">
+<body>
 	<page-header>
 		<span slot="page-title">Colour calc</span>
 	</page-header>
@@ -86,7 +86,7 @@
 			</table>
 		</output>
 
-		<pre>
+		<pre class="md">
 			Text colour
 			-----------
 			Against solid backgrounds this works fairly well:
@@ -216,6 +216,9 @@
 				}
 				document.getElementById('result-tbody').innerHTML = tbody;
 			}
+
+
+			document.addEventListener('DOMContentLoaded', generateSwatches);
 
 		</script>
 

@@ -1,22 +1,18 @@
 <!doctype html>
 <html lang="en">
 <head>
-	<title>at-namespace</title>
+	<title>at-container</title>
 	<meta charset="utf-8">
-	<link rel="icon" href="../../favicon.svg">
-	<link rel="stylesheet" href="../../[common]/style.css">
+	<link rel="icon" href="../favicon.svg">
+	<link rel="stylesheet" href="../[common]/style.css">
+	<script type="module" src="../[common]/module.js"></script>
 </head>
 <body>
-	<header>
-		<h1><a href="">at-namespace</a></h1>
-		<nav>
-			<a class="colourScheme-selector" href="?colourScheme=light" title="Light colour scheme" data-colourscheme="light">🟓</a>
-			<a class="colourScheme-selector" href="?colourScheme=dark" title="Dark colour scheme" data-colourscheme="dark">🟒</a>
-			<a title="To folder" href="./">🖿</a>
-			<a title="Parent folder" href="../">🡅</a>
-		</nav>
-	</header>
+	<page-header>
+		<span slot="page-title">at-container</span>
+	</page-header>
 
+	<main>
 
 	<style>
 		@namespace html "http://www.w3.org/1999/xhtml";
@@ -40,8 +36,9 @@
 
 	</style>
 
+
 	<p>
-		<a href="http://htmlatag">This is an HTML <em>a</em> tag</a>
+		<a href="http://htmlatag">This is an HTML a tag</a>
 	</p>
 
 
@@ -57,7 +54,6 @@
 	</a>
 	</svg>
 
-	<p>asdf</p>
 
 	<!-- similar SVG with a customised namespace:
 	-->
@@ -71,5 +67,6 @@
 	</svg>
 
 
+	</main>
 </body>
 </html>
