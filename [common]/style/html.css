@@ -3,6 +3,12 @@
 */
 
 
+body {
+	padding:0em;
+}
+
+
+
 body[onload]::before {
 	position:absolute;
 	font-family: monospace;

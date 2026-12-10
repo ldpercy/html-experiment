@@ -4,14 +4,22 @@ header {
 	position:sticky;
 	top:0em;
 	background-color: hsl(from var(--body-background) h s l / 0.9);
+	/* color-mix(in srgb, var(--body-background) 90%, var(--accent-colour)); */
+
 	z-index: 50;
+
+	padding:1.5em;
+	border-radius: 1em 1em 0em 0em;
+	border-bottom: 0.4em solid var(--html-background);
+
+	/* border: 0.2em solid var(--accent-colour); */
 
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 
-	padding:1em;
+
 	line-height: 2em;
-	border-bottom: 2px groove #8888;
+
 
 
 	.project-icon {

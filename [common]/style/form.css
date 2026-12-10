@@ -12,10 +12,10 @@ form {
 	gap: 1ex;
 	border-radius: 1ex;
 	corner-shape: bevel;
-	border: 1px solid #8888;
+	border: 2px solid #8888;
 
-	padding:1ex;
-	margin: 1ex;
+	padding:1em;
+	/* margin: 1ex; */
 
 
 	h1 { font-size:3ex; margin-bottom: 1ex; }

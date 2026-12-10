@@ -8,8 +8,8 @@ main {
 	--grid-columns: 4;
 	.full-width { grid-column-start: span var(--grid-columns); }
 
-	margin:1ex;
-	border-radius:1ex;
+	/* margin:1em;
+	border-radius:1ex; */
 
 	&>* {
 		margin:inherit;
