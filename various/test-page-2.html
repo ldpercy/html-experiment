@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<title>test page 2</title>
+	<meta charset="utf-8">
+	<link rel="icon" href="../favicon.svg">
+	<!-- <link rel="stylesheet" href="../[common]/style.css"> -->
+	<script type="module" src="../[common]/module.js"></script>
+</head>
+<body>
+	<page-header>
+		<span slot="page-title">test page 2</span>
+	</page-header>
+
+	<main>
+
+
+		<style>
+			html {
+				margin:1em;
+				outline:2px dashed hotpink;
+				/* box-sizing: border-box; */
+				/* display:flow-root; */
+			}
+
+			body {
+				margin:1em;
+				outline:2px dashed blue;
+				/* box-sizing: border-box; */
+				/* padding-block-end: 0.001em; */
+				/* display:flow-root; */
+			}
+			main {
+				margin:1em;
+				outline:2px dashed magenta;
+				/* box-sizing: border-box; */
+				/* margin-bottom:4em; */
+				/* display:flow-root; */
+			}
+
+
+			p {
+				outline:2px dashed peru;
+			}
+
+		</style>
+
+
+		<section>
+			this is test page 2
+		</section>
+
+		<output>
+			<p>first child block</p>
+			this is test page 2
+			<p>last child block</p>
+		</output>
+
+
+	</main>
+
+	<p>
+		Something strange going on here - the last block element is busting out of it's container.
+		At first I thought it was a `body` thing but seems general?
+		Doesn't seem to be connected to `box-sizing` either.
+		Putting the tiniest bit of padding on the box pops the parent out though...
+
+		Okay it's related to margin-collapse.
+
+		developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Margin_collapsing
+
+
+	</p>
+
+
+</body>
+</html>

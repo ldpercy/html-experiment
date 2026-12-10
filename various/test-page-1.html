@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<title>test page 1</title>
+	<meta charset="utf-8">
+	<link rel="icon" href="../favicon.svg">
+	<link rel="stylesheet" href="../[common]/style.css">
+	<script type="module" src="../[common]/module.js"></script>
+</head>
+<body>
+	<page-header>
+		<span slot="page-title">test page 1</span>
+	</page-header>
+
+	<main>
+
+
+		<style>
+			html {
+				margin:1em;
+				outline:2px dashed hotpink;
+			}
+
+			body {
+				outline:2px dashed blue;
+				/* box-sizing: border-box; */
+				/* padding-block-end: 0.001em; */
+				/* display:flow-root; */					/* this 'fixes' it, but think there might be a better way... */
+			}
+			main {
+				outline:2px dashed magenta;
+				/* box-sizing: border-box; */
+				/* margin-bottom:4em; */
+
+				display: grid;
+			}
+		</style>
+
+
+		<section>
+			this is test page 1
+		</section>
+
+		<output>
+			this is test page 1
+		</output>
+
+
+	</main>
+
+
+
+
+
+</body>
+</html>
