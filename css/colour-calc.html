@@ -86,30 +86,28 @@
 			</table>
 		</output>
 
-		<pre class="md">
-			Text colour
-			-----------
+		<aside>
+			<b>Text colour</b>
 			Against solid backgrounds this works fairly well:
 
-				hsl( from var(--row-colour)    h s calc(sign(l - 51) * -100) )
+			<code>hsl( from var(--row-colour)    h s calc(sign(l - 51) * -100) )</code>
 
 			But doesn't work for some lighter and mid-tone colours like lime, cyan, and yellow.
 			Lab colour space works better for this:
 
-				lab( from var(--row-colour)    calc(sign(l - 70) * -100) 0 0 / 1 )
+			<code>lab( from var(--row-colour)    calc(sign(l - 70) * -100) 0 0 / 1 )</code>
 
-			General
-			-------
+			<b>General</b>
 			Lightness Inversion:
-			hsl		h s calc(100 - l)
+			<code>hsl		h s calc(100 - l)</code>
 
 			Darken:
-			hsl		h s calc(l / 2)
+			<code>hsl		h s calc(l / 2)</code>
 
 			Lighten:
-			hsl		h s calc(l + (100 - l) / 2)
+			<code>hsl		h s calc(l + (100 - l) / 2)</code>
 
-		</pre>
+		</aside>
 
 
 

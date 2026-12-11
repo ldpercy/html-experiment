@@ -1,24 +1,16 @@
 <!doctype html>
 <html lang="en">
 <head>
-	<title>Destructuring</title>
+	<title>destructuring</title>
 	<meta charset="utf-8">
 	<link rel="icon" href="../favicon.svg">
 	<link rel="stylesheet" href="../[common]/style.css">
-
-	<script defer src="../[common]/common-script.js"></script>
-
+	<script type="module" src="../[common]/module.js"></script>
 </head>
 <body>
-	<header>
-		<h1><a href="">Destructuring</a></h1>
-		<nav>
-			<a class="colourScheme-selector" href="?colourScheme=light" title="Light colour scheme" data-colourscheme="light">🟓</a>
-			<a class="colourScheme-selector" href="?colourScheme=dark" title="Dark colour scheme" data-colourscheme="dark">🟒</a>
-			<a title="To folder" href="./">🖿</a>
-			<a title="Parent folder" href="../">🡅</a>
-		</nav>
-	</header>
+	<page-header>
+		<span slot="page-title">destructuring</span>
+	</page-header>
 
 
 	<main>
@@ -62,9 +54,9 @@
 		//console.dir(p1);
 	</script>
 
-	<pre>
+	<aside>
 		Want to revisit to see if this can be useful for partially specifying arguments for functions and constructors, especially when defaults are available.
-	</pre>
+	</aside>
 	<script>
 		function argString(argumentObject) {
 			const result = [...argumentObject].map(

@@ -5,52 +5,43 @@
 	<meta charset="utf-8">
 	<link rel="icon" href="../favicon.svg">
 	<link rel="stylesheet" href="../[common]/style.css">
-	<script type="module" src="index.js"></script>
-	<!-- <script type="module" src="../[html-common]/script/colourScheme-selector.js"></script> -->
+	<script type="module" src="../[common]/module.js"></script>
 </head>
 <body>
-	<header>
-		<h1><a href="">Serving and CORS</a></h1>
-		<nav>
-			<a class="colourScheme-selector" href="?colourScheme=light" title="Light colour scheme" data-colourscheme="light">🟓</a>
-			<a class="colourScheme-selector" href="?colourScheme=dark" title="Dark colour scheme" data-colourscheme="dark">🟒</a>
-			<a title="To folder" href="./">🖿</a>
-			<a title="Parent folder" href="../">🡅</a>
-		</nav>
-	</header>
-	<style>
-	input { width:20em; }
-	</style>
+	<page-header>
+		<span slot="page-title">Serving and CORS</span>
+	</page-header>
+
 	<main ><!-- class="no-grid" -->
 
 
 		<script src="doesnt-exist.js"></script>
 
-		<pre>
+		<aside>
 			Using file:///
 
 			firefox			200 plus a warning
 			chromium		error (failed)net::ERR_FILE_NOT_FOUND
-		</pre>
+		</aside>
 
 		<script type="module" src="module.js"></script>
-		<pre>
+		<aside>
 			Using file:///
 
 			firefox:
-			<q>
+			<code>
 				Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at file:///path/to/project/experiment-html/serving-and-cors/module.js. (Reason: CORS request not http).
 				Module source URI is not allowed in this document: “file:///path/to/project/experiment-html/serving-and-cors/module.js”.
-			</q>
+			</code>
 
 			chromium:
-			<q>
+			<code>
 				index.html:1 Access to script at 'file:///path/to/project/experiment-html/serving-and-cors/module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-extension, chrome-untrusted, data, http, https, isolated-app.
 				index.html:31  GET file:///path/to/project/experiment-html/serving-and-cors/module.js net::ERR_FAILED
-			</q>
-		</pre>
+			</code>
+		</aside>
 
-		<pre>
+		<aside>
 			First three work in FF native for me, last one doesn't:
 			<img style="height:300px" src="/usr/share/icons/gnome/scalable/places/debian-swirl.svg">
 			<img style="height:300px" src="../../experiment-svg/polygon/star-12.svg">
@@ -58,7 +49,7 @@
 			<img style="height:300px" src="~/Pictures/test.svg">
 			Chromium is a snap and has more sandboxing, only 2+3 work
 			None work under http.
-		</pre>
+		</aside>
 
 
 	</main>

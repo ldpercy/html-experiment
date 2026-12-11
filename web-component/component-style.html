@@ -64,14 +64,14 @@
 	<section>
 		<h3 slot="heading">my first section component</h3>
 
-		<pre>
+		<aside>
 			Some regular html in the component tag.
 			When the component is registered this doesn't appear.
 			It shows up the inspector as part of the regular dom, but gets no css properties.
 			Don't seem to be able to force it to display either.
 			Not sure what if any status it formally has.
 			Pity, seems like it would be nice to be able to write regular html in here like this.
-		</pre>
+		</aside>
 
 		<test-component>
 			similarly, can't just wodge another component in here like this, it also gets ignored
@@ -92,9 +92,9 @@
 	<section>
 		<h3 slot="heading">another section component</h3>
 
-		<pre>
+		<aside>
 			Some regular html in the component tag.
-		</pre>
+		</aside>
 
 		<test-component slot="slot2">
 			<p slot="slot1">slotting a component works - this is slotted into section-component slot2</p>
@@ -108,10 +108,10 @@
 		<p slot="slot2">
 			more slot2 content
 		</p>
-		<pre slot="slot2">
+		<aside slot="slot2">
 			Even more slot2 content.
 			Looks like you can go to town with the slots.
-		</pre>
+		</aside>
 
 
 		<code slot="slot1">

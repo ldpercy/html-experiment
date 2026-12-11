@@ -27,6 +27,30 @@ pre.md, pre.markdown {		/* treat these like markdown */
 }
 
 
+aside {
+	--element-colour: azure;
+	background-color: hsl(from azure h s 50 / 0.3);
+	border: none; /* 1ex dashed azure; */
+	border-radius: 3em /2em ;
+	padding: 1em;
+	white-space: pre-line;
+	&::before {
+		float:right;
+		font-size:x-large;
+		content: '💭';
+	}
+
+	h3 {
+		margin:0em;
+	}
+
+	code {
+		margin-inline:2em;
+	}
+
+}
+
+
 code.block {
 	display:block;
 	border: 2px dashed #777;
