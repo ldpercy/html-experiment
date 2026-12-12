@@ -1,7 +1,22 @@
+
+
 header {
 
 
 	position:sticky;
+
+	/* container-type: scroll-state;
+	container-name: header;
+
+	@container sticky-header scroll-state(stuck: top) {
+		h2,
+		p {
+			background: #cccccc;
+			box-shadow: 0 5px 2px #00000077;
+		}
+	} */
+
+
 	top:0em;
 	background-color: hsl(from var(--body-background) h s l / 0.9);
 	/* color-mix(in srgb, var(--body-background) 90%, var(--accent-colour)); */
@@ -10,7 +25,7 @@ header {
 
 	padding:1.5em;
 	border-radius: 1em 1em 0em 0em;
-	border-bottom: 0.4em solid var(--html-background);
+	border-bottom: 0.5em solid var(--html-background);
 
 	/* border: 0.2em solid var(--accent-colour); */
 
@@ -42,6 +57,7 @@ header {
 	}
 
 	h1 {
+		font-size: 2.5rem;
 		margin:0em;
 		line-height: 1em;
 	}
@@ -49,10 +65,12 @@ header {
 	nav {
 		text-align:right;
 		font-weight:bold;
-		font-size: 2em;
+		font-size: 2.5rem;
 	}
 
 }
+
+
 
 
 

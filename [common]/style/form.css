@@ -9,25 +9,13 @@ form {
 	--grid-columns: 2;
 	.fullwidth { grid-column-start: span var(--grid-columns); }
 
-	gap: 1ex;
-	border-radius: 1ex;
+	gap: 0.5em;
+	border-radius: 0.5em;
 	corner-shape: bevel;
 	border: 2px solid #8888;
 
 	padding:1em;
-	/* margin: 1ex; */
 
-
-	h1 { font-size:3ex; margin-bottom: 1ex; }
-	h2 { font-size:2ex; margin-top:2ex; margin-bottom:1ex; }
-	h3 { font-size:1em; margin-top:1ex; margin-bottom:1ex; }
-
-
-	h1 + h2 { margin-top: 0ex; }
-
-	h1, h2, h3, h4, h5, h6 {
-		grid-column-start: span 2;
-	}
 
 	fieldset {
 		grid-column-start: span 2;
@@ -35,7 +23,7 @@ form {
 
 	.span2 { grid-column-start: span 2; }
 
-	details { margin-top:1ex; margin-bottom: 0ex; }
+	details { margin-top:0.5em; margin-bottom: 0em; }
 	details > label { display: block; }
 
 

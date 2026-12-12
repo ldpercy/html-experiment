@@ -15,12 +15,6 @@
 
 	<main>
 
-		<aside>
-			Margins are basic as, but I found a case yesterday I wasn't anticipating.
-
-			developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Margin_collapsing
-
-		</aside>
 
 		<style>
 
@@ -28,82 +22,28 @@
 				height: 1em;
 			}
 
-
 			section p span {
 				background-color:springgreen;
 			}
 
 		</style>
 
+		<aside>
+			Margins are basic as, but I found a case yesterday I wasn't anticipating.
 
-		<section>
+			Sometimes in the inspector the first and last items in a block look like their margins are breaking out of the parent.
 
-			<div>
-				top:         <img src="../favicon.svg" alt="favicon" style="vertical-align: top" />
-				ijkl
-			</div>
-			<div>
-				middle:      <img src="../favicon.svg" alt="favicon" style="vertical-align: middle" />
-				ijkl
-			</div>
-			<div>
-				bottom:      <img src="../favicon.svg" alt="favicon" style="vertical-align: bottom" />
-				ijkl
-			</div>
-			<div>
-				super:       <img src="../favicon.svg" alt="favicon" style="vertical-align: super" />
-				ijkl
-			</div>
-			<div>
-				sub:         <img src="../favicon.svg" alt="favicon" style="vertical-align: sub" />
-				ijkl
-			</div>
-			<div>
-				text-top:    <img src="../favicon.svg" alt="favicon" style="vertical-align: text-top" />
-				ijkl
-			</div>
-			<div>
-				text-bottom: <img src="../favicon.svg" alt="favicon" style="vertical-align: text-bottom" />
-				ijkl
-			</div>
-			<div>
-				0.2em:       <img src="../favicon.svg" alt="favicon" style="vertical-align: 0.2em" />
-				ijkl
-			</div>
-			<div>
-				-1em:        <img src="../favicon.svg" alt="favicon" style="vertical-align: -1em" />
-				ijkl
-			</div>
-			<div>
-				20%:         <img src="../favicon.svg" alt="favicon" style="vertical-align: 20%" />
-				ijkl
-			</div>
-			<div>
-				-100%:       <img src="../favicon.svg" alt="favicon" style="vertical-align: -100%" />
-				ijkl
-			</div>
+			Doesn't seem to be connected to `box-sizing`.
 
-		</section>
+			Turns out their margins are getting collapsed, and you need a trick or two to stop that from happening.
+
+			developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Margin_collapsing
+
+			It can be fixed with (among other things) `display:flow-root;`, but want to run some more experiments.
+
+		</aside>
 
 
-		<section>
-
-			<span style="vertical-align: top">		top:		<img src="../favicon.svg" alt="favicon" /> ijkl </span>
-			<span style="vertical-align: middle">	middle:		<img src="../favicon.svg" alt="favicon" /> ijkl </span>
-			<span style="vertical-align: bottom">	bottom:		<img src="../favicon.svg" alt="favicon" /> ijkl </span>
-			<span style="vertical-align: super">	super:		<img src="../favicon.svg" alt="favicon" /> ijkl </span>
-			<span style="vertical-align: sub">		sub:		<img src="../favicon.svg" alt="favicon" /> ijkl </span>
-
-
-
-			<span style="vertical-align: text-top">		text-top:		<img src="../favicon.svg" alt="favicon" /> ijkl </span>
-			<span style="vertical-align: text-bottom">	text-bottom:	<img src="../favicon.svg" alt="favicon" /> ijkl </span>
-			<span style="vertical-align: 0.2em">		0.2em:			<img src="../favicon.svg" alt="favicon" /> ijkl </span>
-			<span style="vertical-align: -1em">			-1em:			<img src="../favicon.svg" alt="favicon" /> ijkl </span>
-			<span style="vertical-align: 20%">			20%:			<img src="../favicon.svg" alt="favicon" /> ijkl </span>
-			<span style="vertical-align: -100%">		-100%:			<img src="../favicon.svg" alt="favicon" /> ijkl </span>
-
-		</section>
 
 
 		<section>
