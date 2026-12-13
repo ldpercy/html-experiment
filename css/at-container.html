@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-	<title>at-container</title>
+	<title>@container</title>
 	<meta charset="utf-8">
 	<link rel="icon" href="../favicon.svg">
 	<link rel="stylesheet" href="../[common]/style.css">
@@ -9,62 +9,109 @@
 </head>
 <body>
 	<page-header>
-		<span slot="page-title">at-container</span>
+		@container
 	</page-header>
 
-	<main>
-
-	<style>
-		@namespace html "http://www.w3.org/1999/xhtml";
-
-		@namespace svg url(http://www.w3.org/2000/svg);
-
-		@namespace svgfoo "http://www.w3.org/2000/svg#foo";
-		/* @namespace svgfoo url(http://www.w3.org/2000/svg#foo); */
-
-		*|a  {
-			color:orange;
-			fill:orange;
-		}
-
-		html|a { color:teal; }
-
-		svg|a { fill:red; }
-		/*
-		svgfoo|a { fill:green; }
-		*/
-
-	</style>
+	<main class="display-class">
 
 
-	<p>
-		<a href="http://htmlatag">This is an HTML a tag</a>
-	</p>
+		<aside>
+			Want to start looking at this again - there's a container query for scroll I'd like, but it's not immediately obvious.
+
+		</aside>
+
+		<style>
+			section {
+				overflow-y: auto;
+				/* position:relative; */
+			}
+		</style>
+
+		<style>
+			.container-size {
+				container-type: size;
+			}
+
+			/* With a <size-query> */
+			@container (width < 800px) {
+				p {
+					color: slategray;
+				}
+			}
+		</style>
+
+		<section class="container-size">
+			<p>
+				Lorem ipsum dolor sit amet, sunt exercitation occaecat nisi. Do enim id ipsum laboris reprehenderit velit. Exercitation amet eu nisi ea magna. In ipsum minim commodo eiusmod occaecat, ea est mollit reprehenderit culpa velit ullamco, aliqua veniam amet quis laboris in officia enim. Magna nisi cillum <span style="vertical-align: super">excepteur</span> qui consequat tempor quis. Culpa non quis ea id aliquip voluptate laborum, sit esse in laborum mollit nulla aliquip.
+			</p>
+			<p>
+				Magna deserunt cupidatat incididunt mollit mollit excepteur. Sunt dolore in minim cupidatat ipsum aute ipsum. Magna irure aliqua consequat sint qui, mollit aute proident aute elit voluptate. Et ipsum dolor aliqua est sit anim est, aliqua tempor aute et. Dolore et veniam sunt, ea irure consectetur esse laboris anim cupidatat sit, in nulla aliqua reprehenderit qui ullamco qui tempor.
+			</p>
+			<p>
+				Irure proident ullamco anim consequat proident veniam. Et id mollit irure occaecat laborum laborum, aute ex amet consectetur magna. Amet incididunt fugiat voluptate mollit nisi irure fugiat. Ad dolore quis aliquip. Consequat sint dolor voluptate id laborum amet minim. Consequat non esse aute consequat exercitation duis ea. Cupidatat commodo laboris culpa veniam ullamco occaecat, laborum exercitation do mollit esse ullamco do fugiat. Sint eu mollit laboris reprehenderit id cillum, elit adipiscing laborum commodo, nostrud aliquip ut eu irure. Aliqua sunt minim minim deserunt nostrud.
+			</p>
+		</section>
 
 
-	<!--  -->
 
-	<!-- some regular SVG with its normal namespace:
-	-->
-	<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-	<rect x="0" y="0" width="64" height="64" fill="black"/>
-	<a href="http://normal">
-		<text x="32" y="32" style="dominant-baseline:central;text-anchor:middle;font-family:monospace;font-weight:bold;" font-size="29">html</text>
-		<!-- fill:white; -->
-	</a>
-	</svg>
+		<style>
+
+			.container-name {
+				container-type: size;
+			}
+
+			/* With an optional <container-name> */
+			@container tall (height > 30rem) {
+				p {
+					line-height: 1.6;
+				}
+			}
+		</style>
+
+		<section  class="container-name">
+			<p>
+				Lorem ipsum dolor sit amet, sunt exercitation occaecat nisi. Do enim id ipsum laboris reprehenderit velit. Exercitation amet eu nisi ea magna. In ipsum minim commodo eiusmod occaecat, ea est mollit reprehenderit culpa velit ullamco, aliqua veniam amet quis laboris in officia enim. Magna nisi cillum <span style="vertical-align: super">excepteur</span> qui consequat tempor quis. Culpa non quis ea id aliquip voluptate laborum, sit esse in laborum mollit nulla aliquip.
+			</p>
+			<p>
+				Magna deserunt cupidatat incididunt mollit mollit excepteur. Sunt dolore in minim cupidatat ipsum aute ipsum. Magna irure aliqua consequat sint qui, mollit aute proident aute elit voluptate. Et ipsum dolor aliqua est sit anim est, aliqua tempor aute et. Dolore et veniam sunt, ea irure consectetur esse laboris anim cupidatat sit, in nulla aliqua reprehenderit qui ullamco qui tempor.
+			</p>
+			<p>
+				Irure proident ullamco anim consequat proident veniam. Et id mollit irure occaecat laborum laborum, aute ex amet consectetur magna. Amet incididunt fugiat voluptate mollit nisi irure fugiat. Ad dolore quis aliquip. Consequat sint dolor voluptate id laborum amet minim. Consequat non esse aute consequat exercitation duis ea. Cupidatat commodo laboris culpa veniam ullamco occaecat, laborum exercitation do mollit esse ullamco do fugiat. Sint eu mollit laboris reprehenderit id cillum, elit adipiscing laborum commodo, nostrud aliquip ut eu irure. Aliqua sunt minim minim deserunt nostrud.
+			</p>
+		</section>
 
 
-	<!-- similar SVG with a customised namespace:
-	-->
-	<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg#foo" viewBox="0 0 64 64">
-	<rect x="0" y="0" width="64" height="64" fill="black"/>
 
-	<a href="http://foo">
-		<text x="32" y="32" style="dominant-baseline:central;text-anchor:middle;font-family:monospace;font-weight:bold;" font-size="29">foo</text>
-	</a>
-	<!-- fill:white; -->
-	</svg>
+		<!--
+			/* With a <scroll-state> */
+			@container scroll-state(scrollable: top) {
+				.back-to-top-link {
+					visibility: visible;
+				}
+			}
+
+			/* With a <container-name> and a <scroll-state> */
+			@container sticky-heading scroll-state(stuck: top) {
+				h2 {
+					background: purple;
+					color: white;
+				}
+			}
+
+			/* Multiple queries in a single condition */
+			@container (width > 400px) and style(--responsive: true) {
+				h2 {
+					font-size: 1.5em;
+				}
+			}
+
+			/* Condition list */
+			@container card (width > 400px), style(--responsive: true), scroll-state(stuck: top) {
+				h2 {
+					font-size: 1.5em;
+				}
+			}
+		-->
 
 
 	</main>
