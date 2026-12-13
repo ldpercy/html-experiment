@@ -30,7 +30,7 @@ header {
 	/* border: 0.2em solid var(--accent-colour); */
 
 	display: grid;
-	grid-template-columns: 1fr 1fr;
+	grid-template-columns: 3fr 1fr;
 
 
 	line-height: 2em;

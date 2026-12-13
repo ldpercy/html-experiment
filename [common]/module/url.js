@@ -3,28 +3,51 @@
 */
 
 
+/** SimpleLink
+ * @typedef {Object} SimpleLink
+ * @property {string}	href
+ * @property {string}	text
+ */
+
+
+
+
+
+/* 'breadcrumb' navigation
+I don't actually like the name breadcrumb for this kind of thing much.
+It has an common-ish meaning, but i think the metaphor is a bit mixed, so will prob rename.
+*/
 
 
 /** getBreadcrumbs
  * @param {URL} url
- * @returns {Map<string,string>}
+ * @returns {Array<SimpleLink>}
  */
 export function getBreadcrumbs(url) {
 
-
-	let result = new Map();
+	/** @type {Array<SimpleLink>} */
+	let result = [];
 
 	let cumulativePath = '';
 
 	let pathArray = splitPathname(url);
+	let link;
+	let path;
 
 
 	pathArray.forEach(
 		(element, index) => {
-			console.log(element);
+			//console.log(element);
 			cumulativePath += element;
-			let path = pathArray.slice(0,index+1).join('');
-			result.set(element, path);
+			path = pathArray.slice(0,index+1).join('');
+
+			/** @type {SimpleLink} */
+			link = {
+				text	:	element,
+				href	:	cumulativePath
+			};
+
+			result.push(link);
 		}
 	);
 

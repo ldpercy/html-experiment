@@ -14,36 +14,52 @@ This works though:
 */
 
 
+import { getBreadcrumbs } from '../module/url.js';
+
 export class PageHeader extends HTMLElement {
 	// static observedAttributes = ["colour"];
 
 	// /** @type {HTMLInputElement} */ colorInput;
 	// /** @type {HTMLInputElement} */ textInput;
 
+	basepath = 'html-experiment';
+	pageTitle = '';
+
 	constructor() {
 		super();
+
+		this.pageTitle = this.innerHTML;
 
 		this.attachShadow({ mode: "open" });
 		this.shadowRoot.innerHTML = `
 			<style>
-				/*  @import "/html-experiment/[common]/style.css";				this works */
 				@import "/html-experiment/[common]/component/page-header.css";
 			</style>
 			<header>
-				<h1>
-					<a href="/html-experiment" class="project-icon"><img src="/html-experiment/favicon.svg"></a>
-					<a href="">
-						<slot name="page-title">Default page title</slot>
-					</a>
+				<h1 id="header-h1">
+					<a href="/html-experiment/" class="project-icon"><img src="/html-experiment/favicon.svg"></a>
+					<span id="path-links"></span>
+					<span id="page-title"></span>
 				</h1>
 				<nav>
 					<a class="colourScheme-selector" href="?colourScheme=light" title="Light colour scheme" data-colourscheme="light">🟓</a>
 					<a class="colourScheme-selector" href="?colourScheme=dark" title="Dark colour scheme" data-colourscheme="dark">🟒</a>
-					<a title="To folder" href="./">🖿</a>
-					<a title="Parent folder" href="../">🡅</a>
 				</nav>
+
+				<div id="test-div">
+
+				</div>
 			</header>
 		`;
+
+		/*
+			<a title="To folder" href="./">🖿</a>
+			<a title="Parent folder" href="../">🡅</a>
+		*/
+
+		/* <a href="">
+			<slot name="page-title">Default page title</slot>
+		</a> */
 
 		//console.log('this', this);
 		//console.log('document', document);
@@ -74,8 +90,39 @@ export class PageHeader extends HTMLElement {
 
 
 	connectedCallback() {
-		//console.log("Custom element added to page.");
-	}
+		console.log("Custom element added to page.");
+
+		let url = new URL(location.href);
+		//console.log('path:', path);
+
+		let breadcrumb = getBreadcrumbs(url);
+
+		let headerLink = [];
+
+		// breadcrumbs.forEach(
+		// 	(value, key) => {
+		// 		headerLinks.push(`<a href="${value}">${key.slice(0,-1)}</a>`);
+		// 	}
+		// );
+
+		//this.shadowRoot.getElementById('test-div').innerHTML = headerLinks.join('');
+
+		let titleLinks = breadcrumb.slice(2,-1).map(
+			(simpleLink) => {
+				let link = `<a href="${simpleLink.href}">${simpleLink.text.replace('/',' 🞘 ')}</a>`;
+				return link;
+			}
+		);
+
+
+		this.shadowRoot.getElementById('path-links').innerHTML = titleLinks.join('');
+
+		this.shadowRoot.getElementById('page-title').innerHTML = `
+			<a href="${breadcrumb.at(-1).href}">${this.pageTitle}</a>
+		`;
+
+
+	}/* connectedCallback */
 
 	disconnectedCallback() {
 		//console.log("Custom element removed from page.");
