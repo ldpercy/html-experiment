@@ -15,70 +15,80 @@
 	<main>
 
 		<style contenteditable="plaintext-only">
-			input[type=text] { width:40em; }
+			/* input[type=text] { width:40em; } */
 		</style>
 
-		<form>
-			<input type="text" id="input-url" placeholder="url">
+		<form name="main">
+			<h2>main</h2>
+			<label for="input-url">url</label>
+			<input type="text" name="url" id="input-url" placeholder="url">
+
+			<!-- <button type="button" name="makeBreadcrumbs">
+				make breadcrumbs
+			</button> -->
 		</form>
 
 		<script type="module">
-			/* url.js
-			*/
-
-			import { HTMLApp } from "../[html-common]/module/HTMLApp.js";
-
-			class UrlApp extends HTMLApp {
-				appName = "UrlApp";
-				appInfo = ["UrlApp by ldpercy"];
-
-				eventListeners = [
-					{
-						query: '.colourScheme-selector',
-						type: 'click',
-						listener: this.colourSchemeListener
-					},
-					/* {
-						query: '#myForm',
-						type: 'change',
-						listener: this.formChangeListener
-					}, */
-				];
+			import { getBreadcrumbs, splitPathname } from '../[common]/module/url.js';
+			import { ObjectRenderer } from '../[common]/module/object-render.js';
 
 
-				colourSchemeListener(event) {
-					event.preventDefault();
-					const newScheme = event.target.dataset.colourscheme;
-					this.setColourScheme(newScheme);
-				}
+			const renderer = new ObjectRenderer();
+
+			function documentDOMContentLoaded() {
+
+				const url = window.location;
+
+				document.forms['main']['url'].value = url;
+
+				updateOutput();
+
+			}
 
 
-				documentDOMContentLoaded() {
-					super.documentDOMContentLoaded();
-					//this.setColourScheme(localStorage.colourScheme);
+			function updateOutput() {
 
-					const url = window.location;
-
-					document.getElementById('input-url').value = url;
-
-					const urlObj = new URL(url);
-
-					console.log(urlObj);
-
-				}
+				// const urlObj = new URL(url);
+				// console.log(urlObj);
+				// document.getElementById('main-output').innerHTML = renderer.render(urlObj);
 
 
-			}/* TestApp */
+				const url  = new URL(document.forms['main']['url'].value);
+				console.log('url:', url);
+
+				let output = `
+					<p>${url.pathname}</p>
+				`;
 
 
+				output += `
+					pathname.split('/'):
+					${renderer.render(url.pathname.split('/'))}
+				`
 
-			var urlApp = new UrlApp();
+				output += `
+					url module splitPathname:
+					${renderer.render(splitPathname(url))}
+				`;
 
 
+				const breadcrumbs = getBreadcrumbs(url);
+				console.log(breadcrumbs);
 
+				output += renderer.render(breadcrumbs);
+				document.getElementById('main-output').innerHTML = output;
+			}
+
+
+			document.addEventListener('DOMContentLoaded', documentDOMContentLoaded);
+			document.forms['main'].addEventListener('change', updateOutput);
 
 		</script>
 
+
+		<output id="main-output">
+
+		</output>
 
 
 
