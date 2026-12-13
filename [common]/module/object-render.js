@@ -9,11 +9,15 @@ https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects
 
 /* Plug ins
 
+
 Some sort of plug-in system would be handy here.
 Eg a way to specify extra modules that define object renderers for things of particular types.
 
 Might be able to use this in some instances:
 	thing.constructor.name
+
+
+See also `instanceof`
 
 
 Ideas:
@@ -25,6 +29,16 @@ Ideas:
 
 
 */
+
+
+/* Determining types
+Seems like potentially a few gotchas, start collecting.
+
+Some useful discussion regarding arrays here:
+	https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/isArray
+
+*/
+
 
 
 
@@ -109,6 +123,9 @@ export class ObjectRenderer {
 		else if (Array.isArray(object)) {
 			result = this.renderArray(object);
 		}
+		else if (object.constructor.name === 'Map') {
+			result = this.renderMap(object);
+		}
 		else {
 			result = this.renderObjectObject(object);
 		}
@@ -137,6 +154,31 @@ export class ObjectRenderer {
 		`;
 		return result;
 	}/* renderArray */
+
+
+	/**	renderMap
+	 * @param {Map} map
+	 * @return {string}
+	 */
+	renderMap(map) {
+		//console.log('renderMap', map);
+		let elements = '';
+		for (let [key, value] of map.entries()) {
+			//console.log(index, element);
+			elements += `<tr><th>${key}</th><td>${this.render(value)}</td></tr>`;
+		}
+		// const elements = array.map(
+		// 	(item)=>`<li>${render(item)}</li>`
+		// );
+		const result = `
+			<table class="map">
+				${elements}
+			</table>
+		`;
+		return result;
+	}/* renderMap */
+
+
 
 
 	/**	renderObjectObject
