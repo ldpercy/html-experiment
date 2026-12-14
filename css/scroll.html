@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<title>scroll</title>
+	<meta charset="utf-8">
+	<link rel="icon" href="../favicon.svg">
+	<link rel="stylesheet" href="../[common]/style.css">
+	<script type="module" src="../[common]/module.js"></script>
+</head>
+<body>
+	<page-header>
+		scroll
+	</page-header>
+
+	<main class="display-class">
+
+
+		<aside>
+			Want to start looking at this again - there's a container query for scroll I'd like, but it's not immediately obvious.
+
+
+			<code>@container scroll-state </code> is not currently supported in ff, but some of this should work in chrome...
+
+		</aside>
+
+		<style>
+			section {
+
+				height:20em;
+				/* position:relative; */
+
+			}
+
+		</style>
+
+
+		<style>
+
+			#section1 {
+				overflow-y: scroll;
+
+				div {
+					position:sticky;
+					top: 0em;
+
+					container-type: scroll-state;
+					container-name: sticky-heading;
+
+				}
+
+
+			}
+
+			@container sticky-heading scroll-state(stuck: top)  {
+				p { color:red; }
+			}
+
+		</style>
+
+		<section id="section1">
+			<div>
+				<p>
+					Lorem ipsum dolor sit amet, sunt exercitation occaecat nisi. Do enim id ipsum laboris reprehenderit velit. Exercitation amet eu nisi ea magna. In ipsum minim commodo eiusmod occaecat, ea est mollit reprehenderit culpa velit ullamco, aliqua veniam amet quis laboris in officia enim. Magna nisi cillum <span style="vertical-align: super">excepteur</span> qui consequat tempor quis. Culpa non quis ea id aliquip voluptate laborum, sit esse in laborum mollit nulla aliquip.
+				</p>
+			</div>
+			<p>
+				Magna deserunt cupidatat incididunt mollit mollit excepteur. Sunt dolore in minim cupidatat ipsum aute ipsum. Magna irure aliqua consequat sint qui, mollit aute proident aute elit voluptate. Et ipsum dolor aliqua est sit anim est, aliqua tempor aute et. Dolore et veniam sunt, ea irure consectetur esse laboris anim cupidatat sit, in nulla aliqua reprehenderit qui ullamco qui tempor.
+			</p>
+			<p>
+				Irure proident ullamco anim consequat proident veniam. Et id mollit irure occaecat laborum laborum, aute ex amet consectetur magna. Amet incididunt fugiat voluptate mollit nisi irure fugiat. Ad dolore quis aliquip. Consequat sint dolor voluptate id laborum amet minim. Consequat non esse aute consequat exercitation duis ea. Cupidatat commodo laboris culpa veniam ullamco occaecat, laborum exercitation do mollit esse ullamco do fugiat. Sint eu mollit laboris reprehenderit id cillum, elit adipiscing laborum commodo, nostrud aliquip ut eu irure. Aliqua sunt minim minim deserunt nostrud.
+			</p>
+			<p>
+				Laboris irure est officia cupidatat deserunt. In sit consequat magna sed. Labore et cupidatat sint do. Officia fugiat minim adipiscing ea nostrud nulla, do laboris cupidatat commodo nisi adipiscing ex lorem. Lorem ullamco irure adipiscing. Cillum nisi anim quis in nostrud. Commodo voluptate adipiscing proident anim.
+			</p>
+			<p>
+				Officia quis aliqua nostrud nulla ullamco ad. Excepteur fugiat occaecat reprehenderit irure. Mollit sint excepteur deserunt eu proident nostrud ea. Elit lorem pariatur consectetur ad. Laboris consectetur esse duis do. Et duis cupidatat lorem aute adipiscing. Quis aliqua ipsum eiusmod. Ad duis quis nisi. Ullamco cillum nisi ullamco irure anim laboris enim. Excepteur tempor proident ipsum nostrud amet commodo in, voluptate non sint consectetur aute.
+			</p>
+		</section>
+
+
+
+		<style>
+
+			#section2 {
+				overflow-x: scroll;
+				p:first-child {
+					position:relative;
+					inset: 1em;
+					color:grey
+				}
+
+			}
+
+		</style>
+
+		<section id="section2">
+			<p>
+				Lorem ipsum dolor sit amet, sunt exercitation occaecat nisi. Do enim id ipsum laboris reprehenderit velit. Exercitation amet eu nisi ea magna. In ipsum minim commodo eiusmod occaecat, ea est mollit reprehenderit culpa velit ullamco, aliqua veniam amet quis laboris in officia enim. Magna nisi cillum <span style="vertical-align: super">excepteur</span> qui consequat tempor quis. Culpa non quis ea id aliquip voluptate laborum, sit esse in laborum mollit nulla aliquip.
+			</p>
+			<p>
+				Magna deserunt cupidatat incididunt mollit mollit excepteur. Sunt dolore in minim cupidatat ipsum aute ipsum. Magna irure aliqua consequat sint qui, mollit aute proident aute elit voluptate. Et ipsum dolor aliqua est sit anim est, aliqua tempor aute et. Dolore et veniam sunt, ea irure consectetur esse laboris anim cupidatat sit, in nulla aliqua reprehenderit qui ullamco qui tempor.
+			</p>
+			<p>
+				Irure proident ullamco anim consequat proident veniam. Et id mollit irure occaecat laborum laborum, aute ex amet consectetur magna. Amet incididunt fugiat voluptate mollit nisi irure fugiat. Ad dolore quis aliquip. Consequat sint dolor voluptate id laborum amet minim. Consequat non esse aute consequat exercitation duis ea. Cupidatat commodo laboris culpa veniam ullamco occaecat, laborum exercitation do mollit esse ullamco do fugiat. Sint eu mollit laboris reprehenderit id cillum, elit adipiscing laborum commodo, nostrud aliquip ut eu irure. Aliqua sunt minim minim deserunt nostrud.
+			</p>
+			<p>
+				Laboris irure est officia cupidatat deserunt. In sit consequat magna sed. Labore et cupidatat sint do. Officia fugiat minim adipiscing ea nostrud nulla, do laboris cupidatat commodo nisi adipiscing ex lorem. Lorem ullamco irure adipiscing. Cillum nisi anim quis in nostrud. Commodo voluptate adipiscing proident anim.
+			</p>
+			<p>
+				Officia quis aliqua nostrud nulla ullamco ad. Excepteur fugiat occaecat reprehenderit irure. Mollit sint excepteur deserunt eu proident nostrud ea. Elit lorem pariatur consectetur ad. Laboris consectetur esse duis do. Et duis cupidatat lorem aute adipiscing. Quis aliqua ipsum eiusmod. Ad duis quis nisi. Ullamco cillum nisi ullamco irure anim laboris enim. Excepteur tempor proident ipsum nostrud amet commodo in, voluptate non sint consectetur aute.
+			</p>
+		</section>
+
+
+
+	</main>
+</body>
+</html>

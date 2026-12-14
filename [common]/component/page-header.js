@@ -90,7 +90,7 @@ export class PageHeader extends HTMLElement {
 
 
 	connectedCallback() {
-		console.log("Custom element added to page.");
+		//console.log("Custom element added to page.");
 
 		let url = new URL(location.href);
 		//console.log('path:', path);
