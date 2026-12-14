@@ -109,7 +109,7 @@ export class PageHeader extends HTMLElement {
 
 		let titleLinks = breadcrumb.slice(2,-1).map(
 			(simpleLink) => {
-				let link = `<a href="${simpleLink.href}">${simpleLink.text.replace('/',' 🞘 ')}</a>`;
+				let link = `<a href="${simpleLink.href}">${simpleLink.text.replace('/',' › ')}</a>`;	//🞘
 				return link;
 			}
 		);
