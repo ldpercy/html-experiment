@@ -46,7 +46,11 @@ aside {
 	}
 
 	code {
-		margin-inline:2em;
+		margin-inline:1em;
+		/* outline: 1px dashed #8888; */
+		background-color: #8882;
+		padding-inline:0.25em;
+		border-radius:0.25em;
 	}
 
 }
