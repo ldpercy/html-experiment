@@ -45,10 +45,6 @@ export class PageHeader extends HTMLElement {
 					<a class="colourScheme-selector" href="?colourScheme=light" title="Light colour scheme" data-colourscheme="light">🟓</a>
 					<a class="colourScheme-selector" href="?colourScheme=dark" title="Dark colour scheme" data-colourscheme="dark">🟒</a>
 				</nav>
-
-				<div id="test-div">
-
-				</div>
 			</header>
 		`;
 

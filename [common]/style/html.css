@@ -39,3 +39,28 @@ body[onload]::before {
 
 
 
+
+/* this didn't work  - was trying to push the stickiness up a level so I could select the header itself
+
+but it's in the shadow dom, so yeah not going to work
+There'll be a way to do this though.
+
+
+page-header {
+	position:sticky;
+	top:0em;
+
+	container-type: scroll-state;
+	container-name: sticky-header;
+}
+
+@container sticky-header scroll-state(stuck: top)  {
+	header {
+		padding-block:0.5em;
+
+		h1, nav {
+			font-size: 2rem;
+		}
+	}
+}
+ */

@@ -5,17 +5,10 @@ header {
 
 	position:sticky;
 
-	/* container-type: scroll-state;
-	container-name: header;
+	container-type: scroll-state;
+	container-name: sticky-header; */
 
-	@container sticky-header scroll-state(stuck: top) {
-		h2,
-		p {
-			background: #cccccc;
-			box-shadow: 0 5px 2px #00000077;
-		}
-	} */
-
+	transition: all 0.5s ease;
 
 	top:0em;
 	background-color: hsl(from var(--body-background) h s l / 0.9);
@@ -56,16 +49,20 @@ header {
 		}
 	}
 
-	h1 {
+
+	h1, nav {
+		transition: all 0.5s ease;
 		font-size: 2.5rem;
+	}
+
+
+	h1 {
 		margin:0em;
 		line-height: 1em;
 	}
 
 	nav {
 		text-align:right;
-		font-weight:bold;
-		font-size: 2.5rem;
 	}
 
 }
@@ -73,6 +70,16 @@ header {
 
 
 
+
+@container sticky-header scroll-state(stuck: top)  {
+	header {
+		padding-block:0.5em;		/* don't seem to be able to select the container itself, might need to go up a level */
+
+		h1, nav {
+			font-size: 2rem;
+		}
+	}
+}
 
 
 
