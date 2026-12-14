@@ -1,10 +1,17 @@
 
 html {
 	font-size: calc(2 * var(--project-base-length));
+
+	font-family: 'Noto Sans', sans-serif;
+
 	/* this is causing problems... */
 
 	/* font-size: 16px; */
 	/* font-size: calc(2 * var(--project-base-length)); */
+
+
+
+
 }
 
 

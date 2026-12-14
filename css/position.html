@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<title>position</title>
+	<meta charset="utf-8">
+	<link rel="icon" href="../favicon.svg">
+	<link rel="stylesheet" href="../[common]/style.css">
+	<script type="module" src="../[common]/module.js"></script>
+</head>
+<body>
+	<page-header>
+		position
+	</page-header>
+
+	<main class="display-class ">
+
+
+		<aside>
+			...
+
+		</aside>
+
+		<style>
+			section {
+				height: 16em;
+				overflow-y: auto;
+				/* position:relative; */
+			}
+		</style>
+
+		<style>
+			#section1 {
+				p:first-child {
+					position:relative;
+					inset: 1em;
+				}
+			}
+		</style>
+
+		<section id="section1">
+			<p>
+				Lorem ipsum dolor sit amet, sunt exercitation occaecat nisi. Do enim id ipsum laboris reprehenderit velit. Exercitation amet eu nisi ea magna. In ipsum minim commodo eiusmod occaecat, ea est mollit reprehenderit culpa velit ullamco, aliqua veniam amet quis laboris in officia enim. Magna nisi cillum <span style="vertical-align: super">excepteur</span> qui consequat tempor quis. Culpa non quis ea id aliquip voluptate laborum, sit esse in laborum mollit nulla aliquip.
+			</p>
+			<p>
+				Magna deserunt cupidatat incididunt mollit mollit excepteur. Sunt dolore in minim cupidatat ipsum aute ipsum. Magna irure aliqua consequat sint qui, mollit aute proident aute elit voluptate. Et ipsum dolor aliqua est sit anim est, aliqua tempor aute et. Dolore et veniam sunt, ea irure consectetur esse laboris anim cupidatat sit, in nulla aliqua reprehenderit qui ullamco qui tempor.
+			</p>
+			<p>
+				Irure proident ullamco anim consequat proident veniam. Et id mollit irure occaecat laborum laborum, aute ex amet consectetur magna. Amet incididunt fugiat voluptate mollit nisi irure fugiat. Ad dolore quis aliquip. Consequat sint dolor voluptate id laborum amet minim. Consequat non esse aute consequat exercitation duis ea. Cupidatat commodo laboris culpa veniam ullamco occaecat, laborum exercitation do mollit esse ullamco do fugiat. Sint eu mollit laboris reprehenderit id cillum, elit adipiscing laborum commodo, nostrud aliquip ut eu irure. Aliqua sunt minim minim deserunt nostrud.
+			</p>
+		</section>
+
+
+
+		<style>
+
+			#section2 {
+				p:first-child {
+					position:sticky;
+					top: 0em;
+				}
+			}
+
+		</style>
+
+		<section id="section2">
+			<p>
+				Lorem ipsum dolor sit amet, sunt exercitation occaecat nisi. Do enim id ipsum laboris reprehenderit velit. Exercitation amet eu nisi ea magna. In ipsum minim commodo eiusmod occaecat, ea est mollit reprehenderit culpa velit ullamco, aliqua veniam amet quis laboris in officia enim. Magna nisi cillum <span style="vertical-align: super">excepteur</span> qui consequat tempor quis. Culpa non quis ea id aliquip voluptate laborum, sit esse in laborum mollit nulla aliquip.
+			</p>
+			<p>
+				Magna deserunt cupidatat incididunt mollit mollit excepteur. Sunt dolore in minim cupidatat ipsum aute ipsum. Magna irure aliqua consequat sint qui, mollit aute proident aute elit voluptate. Et ipsum dolor aliqua est sit anim est, aliqua tempor aute et. Dolore et veniam sunt, ea irure consectetur esse laboris anim cupidatat sit, in nulla aliqua reprehenderit qui ullamco qui tempor.
+			</p>
+			<p>
+				Irure proident ullamco anim consequat proident veniam. Et id mollit irure occaecat laborum laborum, aute ex amet consectetur magna. Amet incididunt fugiat voluptate mollit nisi irure fugiat. Ad dolore quis aliquip. Consequat sint dolor voluptate id laborum amet minim. Consequat non esse aute consequat exercitation duis ea. Cupidatat commodo laboris culpa veniam ullamco occaecat, laborum exercitation do mollit esse ullamco do fugiat. Sint eu mollit laboris reprehenderit id cillum, elit adipiscing laborum commodo, nostrud aliquip ut eu irure. Aliqua sunt minim minim deserunt nostrud.
+			</p>
+		</section>
+
+
+
+		<!--
+			/* With a <scroll-state> */
+			@container scroll-state(scrollable: top) {
+				.back-to-top-link {
+					visibility: visible;
+				}
+			}
+
+			/* With a <container-name> and a <scroll-state> */
+			@container sticky-heading scroll-state(stuck: top) {
+				h2 {
+					background: purple;
+					color: white;
+				}
+			}
+
+			/* Multiple queries in a single condition */
+			@container (width > 400px) and style(--responsive: true) {
+				h2 {
+					font-size: 1.5em;
+				}
+			}
+
+			/* Condition list */
+			@container card (width > 400px), style(--responsive: true), scroll-state(stuck: top) {
+				h2 {
+					font-size: 1.5em;
+				}
+			}
+		-->
+
+
+	</main>
+</body>
+</html>
