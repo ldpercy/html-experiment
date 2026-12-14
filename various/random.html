@@ -5,29 +5,14 @@
 	<meta charset="utf-8">
 	<link rel="icon" href="../favicon.svg">
 	<link rel="stylesheet" href="../[common]/style.css">
-	<!-- <script>
-		console.clear();
-		console.log('random.html');
-		document.addEventListener('DOMContentLoaded', documentDOMContentLoaded);
-
-		function documentDOMContentLoaded() {
-			log = createPageLog(document.getElementById('pageLog'));
-			log('random.html: document.DOMContentLoaded');
-		}
-	</script> -->
-	<script src="../[common]/common-script.js"></script>
+	<script type="module" src="../[common]/module.js"></script>
 </head>
 <body>
-	<header>
-		<h1><a href="">random</a></h1>
-		<nav>
-			<a class="colourScheme-selector" href="?colourScheme=light" title="Light colour scheme" data-colourscheme="light">🟓</a>
-			<a class="colourScheme-selector" href="?colourScheme=dark" title="Dark colour scheme" data-colourscheme="dark">🟒</a>
-			<a title="To folder" href="./">🖿</a>
-			<a title="Parent folder" href="../">🡅</a>
-		</nav>
-	</header>
+	<page-header>
+		random
+	</page-header>
 
+	<main>
 	<script>
 
 		function randomCharacter(string) {
@@ -47,12 +32,6 @@
 
 
 	</script>
-
-
-
-
-
-	<h2>Log:</h2>
-	<output id="pageLog"></output>
+	</main>
 </body>
 </html>
