@@ -5,29 +5,12 @@
 	<meta charset="utf-8">
 	<link rel="icon" href="../favicon.svg">
 	<link rel="stylesheet" href="../[common]/style.css">
-	<!-- <link rel="stylesheet" href="namespace.css"> -->
-	<!-- <script>
-		console.clear();
-		console.log('namespace.html');
-		document.addEventListener('DOMContentLoaded', documentDOMContentLoaded);
-
-		function documentDOMContentLoaded() {
-			log = createPageLog(document.getElementById('pageLog'));
-			log('namespace.html: document.DOMContentLoaded');
-		}
-	</script> -->
-
+	<script type="module" src="../[common]/module.js"></script>
 </head>
 <body>
-	<header>
-		<h1><a href="">extend builtin</a></h1>
-		<nav>
-			<a class="colourScheme-selector" href="?colourScheme=light" title="Light colour scheme" data-colourscheme="light">🟓</a>
-			<a class="colourScheme-selector" href="?colourScheme=dark" title="Dark colour scheme" data-colourscheme="dark">🟒</a>
-			<a title="To folder" href="./">🖿</a>
-			<a title="Parent folder" href="../">🡅</a>
-		</nav>
-	</header>
+	<page-header>
+		extend builtin
+	</page-header>
 
 
 
@@ -35,7 +18,7 @@
 	<script defer src="Date.js"></script>
 	<script defer src="extend-builtin.js"></script>
 
-
+	<main>
 	<script>
 
 
@@ -53,6 +36,6 @@
 	<input type="text" id="input-namespace" placeholder="namespace">
  -->
 
-
+	</main>
 </body>
 </html>
