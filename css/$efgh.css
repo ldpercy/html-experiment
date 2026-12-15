@@ -1,8 +1,8 @@
 /*
-**	_efgh.css
+**	$efgh.css
 */
 
-@import './-ijkl.css';
+@import './$ijkl.css';
 
 
 :root {
@@ -16,3 +16,7 @@ meta {
 
 }
 
+body * {
+	color: blue;
+	font-family: freeserif, serif;
+}

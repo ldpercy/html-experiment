@@ -1,5 +1,5 @@
 /*
-**	_abcd.css
+**	$abcd.css
 */
 
 
@@ -10,4 +10,10 @@
 
 meta {
 	color: palegoldenrod;
+}
+
+
+body * {
+	color: red;
+	font-family:monospace;
 }

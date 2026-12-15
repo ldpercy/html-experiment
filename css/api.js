@@ -3,7 +3,7 @@
 */
 
 
-import stylesheet from "./_abcd.css" with { type: 'css' };
+import stylesheet from "./$abcd.css" with { type: 'css' };
 /*
 This *does* work, but is throwing up typecheck/syntax errors at the moment:
 
@@ -47,7 +47,7 @@ Can't get the value out?
 
 */
 
-const asdf = await import("./_abcd.css", { with: { type: "css" }});
+const asdf = await import("./$abcd.css", { with: { type: "css" }});
 
 //const asdf = await import("", { with: { type: "css" }});
 

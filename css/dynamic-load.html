@@ -23,16 +23,16 @@
 		<form>
 			<h2>Load page with folder:</h2>
 			<p>
-				<a href="?style=style_foobar">?style=style_foobar</a>
-				<a href="?style=style_abcd">?style=style_abcd</a>
-				<a href="?style=style_efgh">?style=style_efgh</a>
+				<a href="?style=foobar">?style=foobar</a>
+				<a href="?style=$abcd">?style=$abcd</a>
+				<a href="?style=$efgh">?style=$efgh</a>
 			</p>
 
 			<h2>Change stylesheet directly:</h2>
 			<p>
 				<button type="button" onclick="switchStylesheet(dynamicStylesheet,'')">none</button>
-				<button type="button" onclick="switchStylesheet(dynamicStylesheet,'./style_abcd.css')">./style_abcd.css</button>
-				<button type="button" onclick="switchStylesheet(dynamicStylesheet,'./style_efgh.css')">./style_abcd.css</button>
+				<button type="button" onclick="switchStylesheet(dynamicStylesheet,'./$abcd.css')">./$abcd.css</button>
+				<button type="button" onclick="switchStylesheet(dynamicStylesheet,'./$efgh.css')">./$efgh.css</button>
 			</p>
 		</form>
 

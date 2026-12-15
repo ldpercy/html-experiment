@@ -41,7 +41,7 @@ js import with type:css
 ### static import
 
 ```js
-	import stylesheet from "./_abcd.css" with { type: 'css' };
+	import stylesheet from "./$abcd.css" with { type: 'css' };
 ```
 
 This *does* work, but is throwing up typecheck/syntax errors at the moment in VSCode:
