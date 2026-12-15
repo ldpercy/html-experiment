@@ -47,11 +47,6 @@ Can't get the value out?
 
 */
 
-const asdf = await import("./$abcd.css", { with: { type: "css" }});
-
-//const asdf = await import("", { with: { type: "css" }});
-
-console.log('asdf',asdf);
 
 
 /*
@@ -66,3 +61,45 @@ So I think to get the project colour for the HTML app i'll need a CSS import, st
 	this.projectColour = stylesheet.cssRules[0].style.getPropertyValue('--project-colour')
 
 */
+
+
+export async function importStyleSheet(path) {
+	const importedStyleSheet = await import(path, { with: { type: "css" }});
+
+	//const asdf = await import("", { with: { type: "css" }});
+
+	console.log('importedStyleSheet:', importedStyleSheet);
+}
+
+
+
+/* constructStyleSheet
+
+Think i was mistaken here - i thought you could use a stylesheet constructor to load an existing stylesheet, but i think I read it wrong.
+
+*/
+export async function constructStyleSheet(path) {
+
+	const asdf = (await import(path, { with: { type: "css" }}));
+
+	//const asdf = await import("", { with: { type: "css" }});
+
+	console.log('asdf',asdf);
+
+}
+
+
+
+export async function adoptStyleSheet(path) {
+
+	const importedStyleSheet = (await import(path, { with: { type: "css" }})).default;
+
+	console.log('importedStyleSheet:', importedStyleSheet);
+
+	document.adoptedStyleSheets.push(importedStyleSheet);
+
+	//
+	// Uncaught (in promise) TypeError: ObservableArray SetIndexedValue: Element in ObservableArray backing list does not implement interface CSSStyleSheet.
+
+
+}

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-	<title>css api</title>
+	<title>api</title>
 	<meta charset="utf-8">
 	<link rel="icon" href="../favicon.svg">
 	<link rel="stylesheet" href="../[common]/style.css">
@@ -9,7 +9,7 @@
 </head>
 <body>
 	<page-header>
-		<span slot="page-title">css api</span>
+		api
 	</page-header>
 
 
@@ -20,30 +20,74 @@
 
 
 		<form name="main">
-			<h2>dynamic import</h2>
+			<h2>main</h2>
 
-			<input type="text" name="import-path" value="">
+			<input type="text" name="stylesheet-path" value="" list="css-filelist">
 
-			<button type="button" name="load-style">
-				load style
+			<datalist id="css-filelist">
+				<option>./$abcd.css</option>
+				<option>./$efgh.css</option>
+				<option>./$ijkl.css</option>
+			</datalist>
+
+
+			<button type="button" id="button-importStyleSheet">
+				import StyleSheet
+			</button>
+
+
+			<button type="button" id="button-constructStyleSheet">
+				construct StyleSheet
+			</button>
+
+
+			<button type="button" id="button-adoptStyleSheet">
+				adopt StyleSheet
 			</button>
 
 		</form>
 
 
 
-		<script type="module" src="./api.js">
-
+		<script type="module">
+			import * as api from './api.js';
 			/*
 			import stylesheet from './js-import.css' with { type: 'css' };
 			console.log(stylesheet);
 			console.log(stylesheet.cssRules[0].style.color);
 			*/
 
+			document.addEventListener('DOMContentLoaded', documentDOMContentLoaded);
+
+
+			function documentDOMContentLoaded() {
+				document.getElementById('button-importStyleSheet').addEventListener(
+					'click',
+					() => api.importStyleSheet(document.forms['main']['stylesheet-path'].value)
+				);
+
+				document.getElementById('button-constructStyleSheet').addEventListener(
+					'click',
+					()=>api.constructStyleSheet(document.forms['main']['stylesheet-path'].value)
+				);
+
+				document.getElementById('button-adoptStyleSheet').addEventListener(
+					'click',
+					()=>api.adoptStyleSheet(document.forms['main']['stylesheet-path'].value)
+				);
+
+			}
+
+
 		</script>
 
 
 		<output id="output-1">
+
+
+			<p>
+				this is a p tag
+			</p>
 
 
 		</output>

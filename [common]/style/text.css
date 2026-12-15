@@ -16,8 +16,13 @@ html {
 
 
 
-h2 {
+/* Headings
+*/
+:heading:first-child { margin-top:0em; }
+h1:first-child, h2:first-child, h3:first-child, h4:first-child, h5:first-child, h6:first-child{ margin-top:0em; }
 
+
+h2 {
 	border-bottom: 1px dotted silver;
 }
 

@@ -31,6 +31,33 @@ A few different techniques:
 
 
 
+!!!
+Think i was mistaken here - i thought you could use a stylesheet constructor to load an existing stylesheet (foo.css), but i think I read it wrong.
+
+
+It may still be possible to do a longer version, something like:
+
+* construct a stylesheet (empty)
+* have the document adopt the stylesheet
+* load a stylesheet via a css import
+*
+
+
+
+
+### Adopt directly from import
+
+Actually, it does work - i did it wrong first time:
+```js
+	const importedStyleSheet = (await import(path, { with: { type: "css" }})).default; // remember the default you doofus
+	document.adoptedStyleSheets.push(importedStyleSheet);
+
+	// Firefox:
+	//		ObservableArray SetIndexedValue: Element in ObservableArray backing list does not implement interface CSSStyleSheet.
+	// Chrome:
+	//		TypeError: Failed to convert value to 'CSSStyleSheet'.
+
+```
 
 
 
