@@ -6,6 +6,7 @@
 :root {
 	--org-colour: limegreen;
 	--myVar : maroon;
+	--stylesheet-name: '$abcd';
 }
 
 meta {
@@ -13,7 +14,6 @@ meta {
 }
 
 
-body * {
-	color: red;
-	font-family:monospace;
+main * {
+	background-color: aquamarine;
 }

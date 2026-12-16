@@ -15,7 +15,9 @@
 
 	<main>
 
-		<style contenteditable="plaintext-only">
+		<style id="main-style" contenteditable="plaintext-only">
+			/* id="main-style" */
+			* { color:navy; }
 		</style>
 
 
@@ -51,6 +53,8 @@
 
 		<script type="module">
 			import * as api from './api.js';
+			import { ObjectRenderer } from '../[common]/module/object-render.js';
+			const or = new ObjectRenderer();
 			/*
 			import stylesheet from './js-import.css' with { type: 'css' };
 			console.log(stylesheet);
@@ -71,10 +75,21 @@
 					()=>api.constructStyleSheet(document.forms['main']['stylesheet-path'].value)
 				);
 
-				document.getElementById('button-adoptStyleSheet').addEventListener(
-					'click',
-					()=>api.adoptStyleSheet(document.forms['main']['stylesheet-path'].value)
-				);
+				document.getElementById('button-adoptStyleSheet').addEventListener( 'click', adoptStyleSheet	);
+
+			}
+
+
+			function adoptStyleSheet() {
+				api.adoptStyleSheet(document.forms['main']['stylesheet-path'].value);
+				updateOutput()
+			}
+
+
+
+
+			function updateOutput() {
+				document.getElementById('view-adopted-stylesheets').innerHTML = or.render(document.adoptedStyleSheets);
 
 			}
 
@@ -88,6 +103,10 @@
 			<p>
 				this is a p tag
 			</p>
+
+
+			<h2>Adopted stylesheets</h2>
+			<div id="view-adopted-stylesheets"></div>
 
 
 		</output>

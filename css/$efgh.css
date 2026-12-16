@@ -8,6 +8,7 @@
 :root {
 	--org-colour: limegreen;
 	--myVar : maroon;
+	--stylesheet-name: 'efgh';
 }
 
 meta {
@@ -17,6 +18,6 @@ meta {
 }
 
 body * {
-	color: blue;
-	font-family: freeserif, serif;
+	background-color: blue;
+	font-family: emoji;
 }

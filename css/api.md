@@ -23,7 +23,7 @@ Dynamic load
 
 A few different techniques:
 
-* (Maybe?) Change a style tag's inner?
+* (Maybe?) Change a style tag's innerHTML? - just tried it, it does work
 * Change a stylesheet link  element's href attribute: `styleLinkElement.setAttribute('href', newUrl);`
 * CSSStyleSheet.replace
 * CSSStyleSheet.replaceSync

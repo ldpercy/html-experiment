@@ -98,6 +98,14 @@ export async function adoptStyleSheet(path) {
 
 	document.adoptedStyleSheets.push(importedStyleSheet);
 
+
+	console.log('adoptedStyleSheets:',document.adoptedStyleSheets);
+
+	console.log('--stylesheet-name:', document.adoptedStyleSheets[0].cssRules[0].style.getPropertyValue('--stylesheet-name'));
+
+
+	//.style.getPropertyValue('--stylesheet-name')
+
 	//
 	// Uncaught (in promise) TypeError: ObservableArray SetIndexedValue: Element in ObservableArray backing list does not implement interface CSSStyleSheet.
 
