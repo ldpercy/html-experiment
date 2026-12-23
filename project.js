@@ -5,7 +5,7 @@ export default {
 	"repository"	: "https://github.com/ldpercy/html-experiment/",
 	"version"		: "🥼🧪⚗️🧫🔬🤯💥",
 	"status"		: "Rolling development; often half-broken",
-	"date"			: "2026-10-13",
+	"date"			: "2026-12",
 	"tag"			: ["html","css","svg","js", "🍦js", "jsdoc"],
 	"screenshot"	: [
 		{

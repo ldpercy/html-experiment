@@ -16,7 +16,6 @@ html-experiment todo
 * `css`				@supports condition for newer functions -- try some of the ideas here: https://stackoverflow.com/questions/77441227/how-to-detect-css-functions-support like `CSS.supports()`
 * `api`				Return to Temporal
 * `dom`				Refresher: document.querySelector vs getElementById - they return different types/interfaces i think & the former is easier to cast
-* `js`				import with: css, json & soon text https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import/with
 * `js`				modules: a way to export "*" ? (I don't think this can be done)
 * `js`				identifiers: unicode categories ID_Start & ID_Continue
 * `testing`			Revisit test grouping/nesting
@@ -52,6 +51,7 @@ html-experiment todo
 
 Done (for now)
 --------------
+* `js`		import with json, css & text - these are all working in both ff and chrome now (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import/with)
 * `css`		sibling-index and sibling-count are baseline now
 * `css/svg`	svg favicons can be made light/dark adpaptive with @media prefers-color-scheme - see medit for example
 * `css`		style selected *option* elements with ***:checked*** pseudo class, not selected attr. Obviously.
