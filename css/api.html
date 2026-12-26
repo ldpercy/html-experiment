@@ -17,13 +17,13 @@
 
 		<style id="main-style" contenteditable="plaintext-only">
 			/* id="main-style" */
-			* { color:navy; }
+			/* * { color:navy; } */
 		</style>
 
 
 		<form name="main">
-			<h2>main</h2>
-
+			<h2>stylesheet file</h2>
+			<label>path</label>
 			<input type="text" name="stylesheet-path" value="" list="css-filelist">
 
 			<datalist id="css-filelist">
@@ -38,15 +38,29 @@
 			</button>
 
 
-			<button type="button" id="button-constructStyleSheet">
-				construct StyleSheet
-			</button>
+
 
 
 			<button type="button" id="button-adoptStyleSheet">
 				adopt StyleSheet
 			</button>
 
+			<button type="button" id="button-clearAdoptedStyleSheets">
+				clear adopted stylesheets
+			</button>
+
+
+			<h3>css</h3>
+			<label>css</label>
+			<textarea name="input-css">
+				main>output {
+					font-family: monospace;
+					background-color: coral;
+				}
+			</textarea>
+			<button type="button" id="button-constructStyleSheet">
+				construct StyleSheet
+			</button>
 		</form>
 
 
@@ -70,19 +84,29 @@
 					() => api.importStyleSheet(document.forms['main']['stylesheet-path'].value)
 				);
 
-				document.getElementById('button-constructStyleSheet').addEventListener(
-					'click',
-					()=>api.constructStyleSheet(document.forms['main']['stylesheet-path'].value)
-				);
-
+				document.getElementById('button-constructStyleSheet').addEventListener(	'click', constructStylesheet);
 				document.getElementById('button-adoptStyleSheet').addEventListener( 'click', adoptStyleSheet	);
+				document.getElementById('button-clearAdoptedStyleSheets').addEventListener( 'click', clearAdoptedStyleSheets	);
 
+
+			}
+
+			function clearAdoptedStyleSheets() {
+				document.adoptedStyleSheets=[];
+				updateOutput();
+			}
+
+
+
+			function constructStylesheet() {
+				api.constructStyleSheet(document.forms['main']['input-css'].value);
+				updateOutput();
 			}
 
 
 			function adoptStyleSheet() {
 				api.adoptStyleSheet(document.forms['main']['stylesheet-path'].value);
-				updateOutput()
+				updateOutput();
 			}
 
 

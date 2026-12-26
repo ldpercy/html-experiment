@@ -73,21 +73,6 @@ export async function importStyleSheet(path) {
 
 
 
-/* constructStyleSheet
-
-Think i was mistaken here - i thought you could use a stylesheet constructor to load an existing stylesheet, but i think I read it wrong.
-
-*/
-export async function constructStyleSheet(path) {
-
-	const asdf = (await import(path, { with: { type: "css" }}));
-
-	//const asdf = await import("", { with: { type: "css" }});
-
-	console.log('asdf',asdf);
-
-}
-
 
 
 export async function adoptStyleSheet(path) {
@@ -111,3 +96,21 @@ export async function adoptStyleSheet(path) {
 
 
 }
+
+
+
+/* constructStyleSheet
+*/
+export async function constructStyleSheet(cssText) {
+
+	let constructedStyleSheet = new CSSStyleSheet();
+
+
+	constructedStyleSheet.replaceSync(cssText);
+
+	console.log(constructedStyleSheet);
+
+	document.adoptedStyleSheets.push(constructedStyleSheet);
+
+}/* constructStyleSheet */
+

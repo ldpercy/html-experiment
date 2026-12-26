@@ -59,6 +59,19 @@ Actually, it does work - i did it wrong first time:
 
 ```
 
+Constructed stylesheets
+-----------------------
+
+```js
+	let constructedStyleSheet = new CSSStyleSheet();
+
+	constructedStyleSheet.replaceSync(cssText);
+```
+
+Like this you can create a style from just about any text source you like - a user input, and loaded file etc.
+These can then be added to the the document's adopted stylesheets with the technique shown earlier.
+
+NB Parsing problems in the css text seems to silently halt further processing of the sheet; this may be engine-dependant.
 
 
 

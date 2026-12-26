@@ -17,7 +17,7 @@ meta {
 
 }
 
-body * {
-	background-color: blue;
+main>* {
+	background-color: dodgerblue;
 	font-family: emoji;
 }
