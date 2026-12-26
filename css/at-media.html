@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<title>@media</title>
+	<meta charset="utf-8">
+	<link rel="icon" href="../favicon.svg">
+	<link rel="stylesheet" href="../[common]/style.css">
+	<script type="module" src="../[common]/module.js"></script>
+</head>
+<body>
+	<page-header>
+		@media
+	</page-header>
+
+	<main class="display-class">
+
+		<style>
+			p { background-color: pink; }
+		</style>
+
+		<aside>
+			Not sure yet if you'd want to include the exact widths of 1280, 1920 etc in the previous or next bucket.
+			Prob depends on the application, will play around and see what ends up making the most sense.
+		</aside>
+
+		<style>
+			@media (width <= 960px)  {
+				:root {
+					--media-width: 960;
+				}
+				.width-960 {
+					font-weight:bold;
+				}
+			}
+			@media (960px < width <= 1280px)  {
+				:root {
+					--media-width: 1280;
+				}
+				.width-960-1280 {
+					font-weight:bold;
+				}
+			}
+			@media (1280px < width <= 1920px) {
+				:root {
+					--media-width: 1920;
+				}
+				.width-1280-1920 {
+					font-weight:bold;
+				}
+			}
+			@media (1920px < width <= 2560px) {
+				:root {
+					--media-width: 2560;
+				}
+				.width-1920-2560 {
+					font-weight:bold;
+				}
+			}
+			@media (width > 2560px) {
+				:root {
+					--media-width: 2561;
+				}
+				.width-2560-plus {
+					font-weight:bold;
+				}
+			}
+		</style>
+
+		<section>
+			<p class="width-960">
+				width &lt;= 960px
+			</p>
+			<p class="width-960-1280">
+				width 960-1280px
+			</p>
+			<p class="width-1280-1920">
+				width 1280-1920px
+			</p>
+			<p class="width-1920-2560">
+				width 1920-2560px
+			</p>
+			<p class="width-2560-plus">
+				width 2560px plus
+			</p>
+		</section>
+
+
+		<style>
+			@media (height <= 720px)  {
+				:root {
+					--media-height: 720;
+				}
+				.height-720 {
+					font-weight:bold;
+				}
+			}
+
+			@media (720px < height <= 1080px) {
+				:root {
+					--media-height: 1080;
+				}
+				.height-720-1080 {
+					font-weight:bold;
+				}
+			}
+
+			@media (1080px < height <= 1440px) {
+				:root {
+					--media-height: 1440;
+				}
+				.height-1080-1440 {
+					font-weight:bold;
+				}
+			}
+
+			@media (height > 1440px) {
+				:root {
+					--media-height: 1441;
+				}
+				.height-1440-plus {
+					font-weight:bold;
+				}
+			}
+
+		</style>
+
+
+		<section>
+			<p class="height-720">
+				height &lt;= 720px
+			</p>
+			<p class="height-720-1080">
+				height 720-1080px
+			</p>
+			<p class="height-1080-1440">
+				height 1080-1440px
+			</p>
+			<p class="height-1440-plus">
+				height 1440px plus
+			</p>
+		</section>
+
+
+
+
+	</main>
+</body>
+</html>

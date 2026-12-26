@@ -28,6 +28,19 @@ A few of these I've used before (ages ago), but some are new-to-me.
 
 
 
+@media
+------
+
+
+### Dev tool simulations
+
+This applies to both ff and chrome afaict so far.
+Getting some weird width/height matches for some of the device presets here.
+It's almost as thought some devices/browsers don't report their actual resolutions correctly, and the browser dev-tools are replicating these idiosyncraces.
+Will try to find something to corroborate this & find out what's going on.
+
+
+
 
 @namespace
 ----------
