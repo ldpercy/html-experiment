@@ -12,7 +12,7 @@ header {
 	background-color: hsl(from var(--body-background) h s l / 0.9);
 	/* color-mix(in srgb, var(--body-background) 90%, var(--accent-colour)); */
 
-	z-index: 50;
+	z-index: var(--z-header);
 
 	padding:1.5em;
 	border-radius: 1em 1em 0em 0em;

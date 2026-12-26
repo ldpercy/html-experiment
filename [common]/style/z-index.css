@@ -1,0 +1,5 @@
+:root {
+	--z-header	:	50;		/* the page-header */
+	--z-visible	:	25;		/* visible attributes like ids, classes etc */
+	--z-form	:	10;		/* forms sit above the general page content */
+}
